@@ -1,0 +1,107 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_accent | default: '#1A3A32' }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {%- if template.name == 'search' or current_tags -%}
+      <meta name="robots" content="noindex, follow">
+    {%- endif -%}
+
+    <meta property="og:site_name" content="{{ shop.name | escape }}">
+    <meta property="og:title" content="{{ page_title | default: shop.name | escape }}">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="{{ page_description | default: shop.description | escape }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    {{ content_for_header }}
+
+    <style>
+      :root {
+        --zm-bg: {{ settings.color_background | default: '#FAFAF8' }};
+        --zm-surface: {{ settings.color_surface | default: '#FFFFFF' }};
+        --zm-surface-subtle: {{ settings.color_surface_subtle | default: '#F2F0EC' }};
+        --zm-ink: {{ settings.color_ink | default: '#141413' }};
+        --zm-ink-muted: {{ settings.color_ink_muted | default: '#575652' }};
+        --zm-border: {{ settings.color_border | default: '#E2DFD9' }};
+        --zm-border-strong: #C7C3BA;
+        --zm-accent: {{ settings.color_accent | default: '#1A3A32' }};
+        --zm-accent-ink: {{ settings.color_accent_ink | default: '#FFFFFF' }};
+        --zm-sale: {{ settings.color_sale | default: '#9E2A2B' }};
+        --zm-success: {{ settings.color_success | default: '#1E6B45' }};
+        --zm-container-max: {{ settings.page_width | default: 1400 }}px;
+        --zm-grid-gap: {{ settings.grid_gap | default: 20 }}px;
+        --zm-radius: {{ settings.border_radius | default: 4 }}px;
+        --zm-section-space: {{ settings.section_spacing | default: 64 }}px;
+        --zm-heading-scale: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};
+        --zm-body-scale: {{ settings.body_scale | default: 100 | divided_by: 100.0 }};
+      }
+    </style>
+
+    {{ 'tokens.css' | asset_url | stylesheet_tag }}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      window.ZUPLEX_CONFIG = {
+        currency: {{ cart.currency.iso_code | default: shop.currency | json }},
+        cartType: {{ settings.cart_type | default: 'drawer' | json }},
+        freeShippingThreshold: {{ settings.free_shipping_threshold | default: 0 }},
+        predictiveSearch: {{ settings.predictive_search_enabled | default: true }},
+        ga4Id: {{ settings.ga4_measurement_id | default: '' | json }},
+        metaPixelId: {{ settings.meta_pixel_id | default: '' | json }},
+        consentBannerEnabled: {{ settings.enable_consent_banner | default: false }}
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+
+    {% render 'structured-data' %}
+  </head>
+
+  <body>
+    <a class="zm-skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    {%- if settings.demo_mode_enabled -%}
+      <div class="zm-demo-strip" role="note">
+        {{ settings.demo_mode_banner_label | default: 'DEMO CONTENT — replace before launch' }}
+      </div>
+    {%- endif -%}
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    <div id="zm-backdrop" class="zm-drawer-backdrop" hidden></div>
+    {% render 'cart-drawer' %}
+    {% render 'search-drawer' %}
+    {% render 'quick-view-modal' %}
+    {% render 'consent-banner' %}
+
+    <div id="zm-live-region" class="zm-sr-only" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

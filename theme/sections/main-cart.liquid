@@ -1,0 +1,80 @@
+<section class="zm-section" style="padding-top:20px;">
+  <div class="zm-container">
+    {% render 'breadcrumbs' %}
+    <h1 class="zm-h1" style="margin-bottom:24px;">{{ 'sections.cart.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post">
+        <div class="zm-grid zm-grid--2" style="grid-template-columns:1fr;gap:32px;">
+          <div>
+            {%- for item in cart.items -%}
+              <div class="zm-cart-item" style="grid-template-columns:92px 1fr;">
+                <div class="zm-cart-item__img" style="width:92px;height:112px;">
+                  {%- if item.image -%}
+                    <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" width="200" height="240" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+                  {%- else -%}
+                    <div class="zm-placeholder-svg" style="font-size:11px;">No image</div>
+                  {%- endif -%}
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;gap:12px;">
+                    <a href="{{ item.url }}" style="font-weight:600;text-decoration:none;">{{ item.product.title | escape }}</a>
+                    <span style="font-weight:600;">{{ item.final_line_price | money }}</span>
+                  </div>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="zm-muted" style="font-size:13px;margin:4px 0;">{{ item.variant.title | escape }}</p>
+                  {%- endunless -%}
+                  <div style="display:flex;align-items:center;gap:12px;margin-top:12px;">
+                    <div class="zm-qty">
+                      <button type="button" aria-label="{{ 'sections.cart.decrease_quantity' | t: title: item.title }}" data-zm-cart-qty="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}">−</button>
+                      <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'sections.cart.quantity' | t }}" data-zm-cart-input="{{ forloop.index }}">
+                      <button type="button" aria-label="{{ 'sections.cart.increase_quantity' | t: title: item.title }}" data-zm-cart-qty="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}">+</button>
+                    </div>
+                    <a href="{{ item.url_to_remove }}" class="zm-btn zm-btn--ghost zm-btn--sm">Remove</a>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <div class="zm-card" style="padding:24px;max-width:440px;">
+            {%- if settings.cart_enable_note -%}
+              <div class="zm-field" style="margin-bottom:18px;">
+                <label for="zm-cart-note" class="zm-label">{{ 'sections.cart.note_label' | t }}</label>
+                <textarea id="zm-cart-note" name="note" class="zm-textarea" placeholder="{{ 'sections.cart.note_placeholder' | t }}">{{ cart.note }}</textarea>
+              </div>
+            {%- endif -%}
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-weight:600;">{{ 'sections.cart.subtotal' | t }}</span>
+              <span style="font-weight:700;font-size:20px;">{{ cart.total_price | money }}</span>
+            </div>
+            <p class="zm-muted" style="font-size:13px;margin:0 0 18px;">{{ 'sections.cart.taxes_shipping_note' | t }}</p>
+
+            <div style="display:grid;gap:10px;">
+              <button type="submit" name="checkout" class="zm-btn zm-btn--primary zm-btn--full">
+                {{ 'sections.cart.checkout' | t }}
+              </button>
+              <button type="submit" name="update" class="zm-btn zm-btn--secondary zm-btn--full">
+                Update cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="zm-card" style="padding:48px;text-align:center;">
+        <h2 class="zm-h3" style="margin-bottom:8px;">{{ 'sections.cart.empty_title' | t }}</h2>
+        <p class="zm-muted" style="margin:0 0 22px;">{{ 'sections.cart.empty_subtitle' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="zm-btn zm-btn--primary">{{ 'sections.cart.continue_shopping' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart page",
+  "settings": []
+}
+{% endschema %}

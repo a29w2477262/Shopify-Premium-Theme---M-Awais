@@ -1,0 +1,20 @@
+<section class="zm-section">
+  <div class="zm-container">
+    <div class="zm-section-header">
+      <h2 class="zm-h2">{{ section.settings.heading | escape }}</h2>
+    </div>
+    <div id="zm-recently-viewed-grid" class="zm-grid zm-grid--4"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Recently viewed products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Recently viewed" }
+  ],
+  "presets": [
+    { "name": "Recently viewed products" }
+  ]
+}
+{% endschema %}

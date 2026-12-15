@@ -1,0 +1,50 @@
+{%- assign icon_size = size | default: 20 -%}
+<svg width="{{ icon_size }}" height="{{ icon_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {%- case name -%}
+    {%- when 'search' -%}
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.5-3.5"></path>
+    {%- when 'bag' -%}
+      <path d="M6 8h12l-1 12H7L6 8Z"></path>
+      <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+    {%- when 'user' -%}
+      <circle cx="12" cy="8" r="4"></circle>
+      <path d="M4 20a8 8 0 0 1 16 0"></path>
+    {%- when 'heart' -%}
+      <path d="M12 20s-7-4.5-8.5-9A4.8 4.8 0 0 1 12 6.6 4.8 4.8 0 0 1 20.5 11C19 15.5 12 20 12 20Z"></path>
+    {%- when 'compare' -%}
+      <path d="M16 3h5v5"></path>
+      <path d="M4 20 21 3"></path>
+      <path d="M21 16v5h-5"></path>
+      <path d="M15 15 21 21"></path>
+      <path d="M4 4 9 9"></path>
+    {%- when 'menu' -%}
+      <path d="M4 6h16M4 12h16M4 18h16"></path>
+    {%- when 'close' -%}
+      <path d="M18 6 6 18M6 6l12 12"></path>
+    {%- when 'chevron-down' -%}
+      <path d="m6 9 6 6 6-6"></path>
+    {%- when 'eye' -%}
+      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path>
+      <circle cx="12" cy="12" r="2.5"></circle>
+    {%- when 'share' -%}
+      <circle cx="18" cy="5" r="3"></circle>
+      <circle cx="6" cy="12" r="3"></circle>
+      <circle cx="18" cy="19" r="3"></circle>
+      <path d="m8.6 13.5 6.8 4"></path>
+      <path d="m15.4 6.5-6.8 4"></path>
+    {%- when 'check' -%}
+      <path d="M20 6 9 17l-5-5"></path>
+    {%- when 'instagram' -%}
+      <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+      <circle cx="12" cy="12" r="4"></circle>
+      <circle cx="17.5" cy="6.5" r="1"></circle>
+    {%- when 'facebook' -%}
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+    {%- when 'youtube' -%}
+      <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+      <polygon points="10 9 16 12 10 15 10 9" fill="currentColor"></polygon>
+    {%- when 'tiktok' -%}
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+  {%- endcase -%}
+</svg>

@@ -1,0 +1,23 @@
+<section class="zm-section">
+  <div class="zm-container" style="max-width:460px;">
+    <div class="zm-card" style="padding:32px;">
+      <h1 class="zm-h2" style="margin-bottom:8px;">{{ 'customer.activate_account.title' | t }}</h1>
+      <p class="zm-muted" style="font-size:14px;margin:0 0 20px;">{{ 'customer.activate_account.subtext' | t }}</p>
+      {% form 'activate_customer_password' %}
+        {{ form.errors | default_errors }}
+        <div class="zm-field" style="margin-bottom:14px;">
+          <label for="ActivatePassword" class="zm-label">{{ 'customer.activate_account.password' | t }}</label>
+          <input type="password" name="customer[password]" id="ActivatePassword" class="zm-input" required>
+        </div>
+        <div class="zm-field" style="margin-bottom:18px;">
+          <label for="ActivatePasswordConfirm" class="zm-label">{{ 'customer.activate_account.password_confirm' | t }}</label>
+          <input type="password" name="customer[password_confirmation]" id="ActivatePasswordConfirm" class="zm-input" required>
+        </div>
+        <div style="display:grid;gap:10px;">
+          <button type="submit" class="zm-btn zm-btn--primary zm-btn--full">{{ 'customer.activate_account.submit' | t }}</button>
+          <button type="submit" name="decline" class="zm-btn zm-btn--secondary zm-btn--full">{{ 'customer.activate_account.cancel' | t }}</button>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</section>

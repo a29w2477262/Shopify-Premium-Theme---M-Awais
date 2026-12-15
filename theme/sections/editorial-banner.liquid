@@ -1,0 +1,55 @@
+<section class="zm-section">
+  <div class="zm-container">
+    <div class="zm-card" style="background:var(--zm-surface-subtle);padding:clamp(24px,4vw,56px);">
+      <div class="zm-grid zm-grid--2" style="align-items:center;">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="zm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2 class="zm-h2" style="margin-bottom:14px;">{{ section.settings.heading | escape }}</h2>
+          {%- if section.settings.body != blank -%}
+            <p class="zm-muted" style="margin:0 0 20px;max-width:52ch;">{{ section.settings.body | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.campaign_end_date != blank -%}
+            <p class="zm-badge" style="margin-bottom:16px;">Offer ends {{ section.settings.campaign_end_date | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.cta_label != blank -%}
+            <div>
+              <a href="{{ section.settings.cta_link | default: '/collections' }}" class="zm-btn zm-btn--primary">
+                {{ section.settings.cta_label | escape }}
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="zm-hero__media">
+          {%- if section.settings.image != blank -%}
+            <img src="{{ section.settings.image | image_url: width: 960 }}" alt="{{ section.settings.heading | escape }}" width="{{ section.settings.image.width | default: 960 }}" height="{{ section.settings.image.height | default: 720 }}" loading="lazy">
+          {%- else -%}
+            <div class="zm-placeholder-svg">
+              <span style="font-size:13px;">Editorial campaign image — configure in Theme Editor</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial banner",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Editorial" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Make room for better everyday finds" },
+    { "type": "textarea", "id": "body", "label": "Description", "default": "Organize your home, workspace, and wardrobe with versatile pieces built for daily utility." },
+    { "type": "text", "id": "campaign_end_date", "label": "Campaign end date (optional, real offers only)" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop catalog" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "image_picker", "id": "image", "label": "Banner image" }
+  ],
+  "presets": [
+    { "name": "Editorial banner" }
+  ]
+}
+{% endschema %}

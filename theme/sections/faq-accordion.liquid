@@ -1,0 +1,40 @@
+<section class="zm-section">
+  <div class="zm-container" style="max-width:820px;">
+    <h2 class="zm-h2" style="margin-bottom:20px;">{{ section.settings.heading | escape }}</h2>
+    <div class="zm-accordion">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>
+            <span>{{ block.settings.question | escape }}</span>
+            {% render 'icon', name: 'chevron-down', size: 16 %}
+          </summary>
+          <div class="zm-accordion__content">
+            {{ block.settings.answer }}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ accordion",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions" }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How do I track my order?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Sign in to your account or use the tracking link in your Shopify shipping confirmation email.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "FAQ accordion" }
+  ]
+}
+{% endschema %}

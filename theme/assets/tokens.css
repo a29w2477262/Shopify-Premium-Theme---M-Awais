@@ -1,0 +1,73 @@
+/* ==========================================================================
+   ZUPLEX MART — MODULE 00: BRAND DESIGN SYSTEM TOKENS
+   Semantic tokens mapped to Shopify Theme Settings (config/settings_schema.json).
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --zm-font-heading: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --zm-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --zm-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --zm-text-xs: 0.75rem;      /* 12px */
+  --zm-text-sm: 0.875rem;     /* 14px */
+  --zm-text-base: 1rem;       /* 16px */
+  --zm-text-lg: 1.125rem;     /* 18px */
+  --zm-text-xl: 1.25rem;      /* 20px */
+  --zm-text-2xl: clamp(1.375rem, 2vw, 1.75rem);
+  --zm-text-3xl: clamp(1.75rem, 3vw, 2.375rem);
+  --zm-text-4xl: clamp(2.125rem, 4.2vw, 3.25rem);
+
+  /* Spacing Scale (Architectural 4/8px system) */
+  --zm-space-1: 0.25rem;  /* 4px */
+  --zm-space-2: 0.5rem;   /* 8px */
+  --zm-space-3: 0.75rem;  /* 12px */
+  --zm-space-4: 1rem;     /* 16px */
+  --zm-space-5: 1.25rem;  /* 20px */
+  --zm-space-6: 1.5rem;   /* 24px */
+  --zm-space-8: 2rem;     /* 32px */
+  --zm-space-10: 2.5rem;  /* 40px */
+  --zm-space-12: 3rem;    /* 48px */
+  --zm-space-16: 4rem;    /* 64px */
+  --zm-space-20: 5rem;    /* 80px */
+
+  /* Layout & Grid */
+  --zm-container-max: 1400px;
+  --zm-gutter-mobile: 16px;
+  --zm-gutter-desktop: 32px;
+  --zm-grid-gap: 20px;
+  --zm-section-space: 64px;
+
+  /* Radii (Restrained, anti-slop geometry) */
+  --zm-radius-sm: 2px;
+  --zm-radius-md: 4px;
+  --zm-radius-lg: 6px;
+  --zm-radius-pill: 9999px;
+
+  /* Elevation (Minimal hairline borders over heavy shadows) */
+  --zm-shadow-subtle: 0 1px 2px rgba(20, 20, 19, 0.05);
+  --zm-shadow-drawer: 0 16px 40px rgba(20, 20, 19, 0.14);
+
+  /* Motion */
+  --zm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --zm-duration-fast: 150ms;
+  --zm-duration-base: 240ms;
+  --zm-duration-slow: 360ms;
+
+  /* Z-index layers */
+  --zm-z-sticky: 30;
+  --zm-z-header: 40;
+  --zm-z-backdrop: 90;
+  --zm-z-drawer: 100;
+  --zm-z-modal: 110;
+  --zm-z-toast: 120;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --zm-duration-fast: 1ms;
+    --zm-duration-base: 1ms;
+    --zm-duration-slow: 1ms;
+  }
+}

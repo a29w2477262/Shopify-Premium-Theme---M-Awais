@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "order-tracking-info",
+      "settings": {
+        "heading": "Order Status & Tracking",
+        "intro": "Access live fulfillment updates and carrier tracking from your confirmation email or customer account."
+      }
+    }
+  },
+  "order": ["main"]
+}

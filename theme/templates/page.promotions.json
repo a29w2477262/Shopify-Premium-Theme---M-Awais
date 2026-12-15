@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "banner": {
+      "type": "editorial-banner",
+      "settings": {
+        "eyebrow": "Promotions",
+        "heading": "Seasonal & Featured Offers",
+        "body": "Valid sale pricing and promotional discounts are managed directly in Shopify Admin Discounts and reflected automatically in your cart."
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Catalog",
+        "heading": "Featured products",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns": 4
+      }
+    }
+  },
+  "order": ["banner", "featured"]
+}

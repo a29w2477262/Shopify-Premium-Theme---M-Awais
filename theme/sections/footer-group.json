@@ -1,0 +1,40 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu-shop": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer"
+          }
+        },
+        "menu-help": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Customer Care",
+            "menu": "footer-support"
+          }
+        },
+        "contact": {
+          "type": "contact_info",
+          "settings": {
+            "heading": "Contact",
+            "show_email": true,
+            "show_whatsapp": true
+          }
+        }
+      },
+      "block_order": ["menu-shop", "menu-help", "contact"],
+      "settings": {
+        "show_newsletter": true,
+        "show_country_selector": true,
+        "show_language_selector": true
+      }
+    }
+  },
+  "order": ["footer"]
+}

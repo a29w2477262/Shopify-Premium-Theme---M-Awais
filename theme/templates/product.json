@@ -1,0 +1,34 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "specs": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Specifications & Materials",
+            "content": "<p>Connect a product metafield or enter verified specifications in Shopify Admin.</p>"
+          }
+        },
+        "shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping & Returns",
+            "content": "<p>Shipping rates and return eligibility follow your store's configured Shopify Shipping & Policy settings.</p>"
+          }
+        }
+      },
+      "block_order": ["specs", "shipping"],
+      "settings": {
+        "show_dynamic_checkout": true
+      }
+    },
+    "recent": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Recently viewed"
+      }
+    }
+  },
+  "order": ["main", "recent"]
+}

@@ -1,0 +1,174 @@
+<header class="zm-header" role="banner">
+  <div class="zm-container zm-header__inner">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button
+        type="button"
+        class="zm-icon-btn zm-mobile-menu-btn"
+        aria-label="{{ 'general.accessibility.menu' | t }}"
+        data-zm-open="zm-mobile-nav-drawer"
+      >
+        {% render 'icon', name: 'menu', size: 22 %}
+      </button>
+
+      <a href="{{ routes.root_url }}" class="zm-header__logo" aria-label="{{ shop.name }}">
+        {%- if settings.logo != blank -%}
+          <img
+            src="{{ settings.logo | image_url: width: 320 }}"
+            alt="{{ shop.name | escape }}"
+            width="{{ settings.logo_width | default: 136 }}"
+            height="{{ settings.logo_width | default: 136 | divided_by: 3 }}"
+            loading="eager"
+            style="width:{{ settings.logo_width | default: 136 }}px;height:auto;"
+          >
+        {%- else -%}
+          <span>{{ shop.name | default: 'Zuplex Mart' }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <nav class="zm-header__nav" aria-label="Main navigation">
+      {%- assign main_menu = linklists[section.settings.menu] -%}
+      {%- if main_menu != blank and main_menu.links.size > 0 -%}
+        <ul class="zm-nav-list">
+          {%- for link in main_menu.links -%}
+            <li class="zm-nav-item">
+              <a href="{{ link.url }}" class="zm-nav-link" {% if link.active %}aria-current="page"{% endif %}>
+                {{ link.title | escape }}
+                {%- if link.links.size > 0 -%}
+                  {% render 'icon', name: 'chevron-down', size: 14 %}
+                {%- endif -%}
+              </a>
+              {%- if link.links.size > 0 -%}
+                <div class="zm-nav-dropdown">
+                  {%- for child in link.links -%}
+                    <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <ul class="zm-nav-list">
+          <li class="zm-nav-item"><a href="{{ routes.all_products_collection_url }}" class="zm-nav-link">Shop All</a></li>
+          <li class="zm-nav-item"><a href="/collections" class="zm-nav-link">Categories</a></li>
+          <li class="zm-nav-item"><a href="/pages/about" class="zm-nav-link">About</a></li>
+          <li class="zm-nav-item"><a href="/pages/contact" class="zm-nav-link">Support</a></li>
+        </ul>
+      {%- endif -%}
+    </nav>
+
+    <div class="zm-header__actions">
+      {%- if section.settings.show_search -%}
+        <button
+          type="button"
+          class="zm-icon-btn"
+          aria-label="{{ 'general.search.search' | t }}"
+          data-zm-open="zm-search-drawer"
+        >
+          {% render 'icon', name: 'search', size: 20 %}
+        </button>
+      {%- endif -%}
+
+      {%- if section.settings.show_wishlist and settings.enable_wishlist -%}
+        <a
+          href="/pages/wishlist"
+          class="zm-icon-btn"
+          aria-label="{{ 'sections.header.wishlist_aria' | t }}"
+        >
+          {% render 'icon', name: 'heart', size: 20 %}
+          <span class="zm-cart-badge" style="background:var(--zm-surface-subtle);color:var(--zm-ink);" data-zm-wishlist-count>0</span>
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+        <a
+          href="{{ routes.account_url }}"
+          class="zm-icon-btn"
+          aria-label="{{ 'sections.header.account_aria' | t }}"
+        >
+          {% render 'icon', name: 'user', size: 20 %}
+        </a>
+      {%- endif -%}
+
+      <button
+        type="button"
+        class="zm-icon-btn"
+        aria-label="{{ 'sections.header.cart_aria' | t: count: cart.item_count }}"
+        data-zm-open="zm-cart-drawer"
+      >
+        {% render 'icon', name: 'bag', size: 20 %}
+        <span class="zm-cart-badge" data-zm-cart-count>{{ cart.item_count | default: 0 }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<aside id="zm-mobile-nav-drawer" class="zm-drawer zm-drawer--left" role="dialog" aria-modal="true" aria-label="Mobile menu" hidden>
+  <div class="zm-drawer__header">
+    <span class="zm-h4">{{ shop.name | default: 'Zuplex Mart' }}</span>
+    <button type="button" class="zm-icon-btn" aria-label="{{ 'general.accessibility.close' | t }}" data-zm-close>
+      {% render 'icon', name: 'close', size: 20 %}
+    </button>
+  </div>
+  <div class="zm-drawer__body">
+    <nav aria-label="Mobile navigation">
+      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:6px;">
+        {%- if main_menu != blank and main_menu.links.size > 0 -%}
+          {%- for link in main_menu.links -%}
+            <li>
+              <a href="{{ link.url }}" style="display:block;padding:10px 4px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--zm-border);">
+                {{ link.title | escape }}
+              </a>
+              {%- if link.links.size > 0 -%}
+                <ul style="list-style:none;margin:0;padding:6px 0 6px 14px;display:grid;gap:4px;">
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}" style="display:block;padding:6px 0;text-decoration:none;color:var(--zm-ink-muted);">{{ child.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <li><a href="{{ routes.all_products_collection_url }}" style="display:block;padding:10px 4px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--zm-border);">Shop All</a></li>
+          <li><a href="/collections" style="display:block;padding:10px 4px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--zm-border);">Categories</a></li>
+          <li><a href="/pages/wishlist" style="display:block;padding:10px 4px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--zm-border);">Saved &amp; Compare</a></li>
+          <li><a href="/pages/about" style="display:block;padding:10px 4px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--zm-border);">About</a></li>
+          <li><a href="/pages/contact" style="display:block;padding:10px 4px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--zm-border);">Support</a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main navigation menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show saved items link",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

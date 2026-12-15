@@ -1,0 +1,140 @@
+{%- assign card_product = product -%}
+{%- assign ratio = settings.card_image_ratio | default: 'portrait' -%}
+{%- assign first_variant = card_product.selected_or_first_available_variant -%}
+
+<article class="zm-card">
+  <div class="zm-card__media {% if ratio == 'square' %}zm-card__media--square{% elsif ratio == 'adapt' %}zm-card__media--landscape{% endif %}">
+    <div class="zm-card__badges">
+      {%- unless card_product.available -%}
+        <span class="zm-badge zm-badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif first_variant.compare_at_price > first_variant.price -%}
+        <span class="zm-badge zm-badge--sale">{{ 'products.product.price.on_sale' | t }}</span>
+      {%- endunless -%}
+      {%- if card_product.tags contains 'demo' -%}
+        <span class="zm-badge zm-badge--demo">Demo</span>
+      {%- endif -%}
+    </div>
+
+    <div class="zm-card__quick-tools">
+      {%- if settings.enable_wishlist -%}
+        <button
+          type="button"
+          class="zm-card__tool-btn"
+          aria-label="{{ 'products.product.save_to_wishlist' | t }}: {{ card_product.title | escape }}"
+          aria-pressed="false"
+          data-zm-wishlist-toggle="{{ card_product.handle }}"
+          data-title="{{ card_product.title | escape }}"
+          data-price="{{ card_product.price | money | escape }}"
+          data-vendor="{{ card_product.vendor | escape }}"
+          data-type="{{ card_product.type | escape }}"
+          data-url="{{ card_product.url }}"
+          data-available="{{ card_product.available }}"
+        >
+          {% render 'icon', name: 'heart', size: 16 %}
+        </button>
+      {%- endif -%}
+
+      {%- if settings.enable_compare -%}
+        <button
+          type="button"
+          class="zm-card__tool-btn"
+          aria-label="{{ 'products.product.compare' | t }}: {{ card_product.title | escape }}"
+          aria-pressed="false"
+          data-zm-compare-toggle="{{ card_product.handle }}"
+          data-title="{{ card_product.title | escape }}"
+          data-price="{{ card_product.price | money | escape }}"
+          data-vendor="{{ card_product.vendor | escape }}"
+          data-type="{{ card_product.type | escape }}"
+          data-url="{{ card_product.url }}"
+          data-available="{{ card_product.available }}"
+        >
+          {% render 'icon', name: 'compare', size: 16 %}
+        </button>
+      {%- endif -%}
+
+      {%- if settings.card_enable_quick_view -%}
+        <button
+          type="button"
+          class="zm-card__tool-btn"
+          aria-label="{{ 'products.product.quick_view' | t }}: {{ card_product.title | escape }}"
+          data-zm-quick-view="{{ card_product.handle }}"
+        >
+          {% render 'icon', name: 'eye', size: 16 %}
+        </button>
+      {%- endif -%}
+    </div>
+
+    <a href="{{ card_product.url }}" aria-label="{{ card_product.title | escape }}" style="display:block;width:100%;height:100%;">
+      {%- if card_product.featured_media != blank -%}
+        <img
+          src="{{ card_product.featured_media | image_url: width: 640 }}"
+          alt="{{ card_product.featured_media.alt | default: card_product.title | escape }}"
+          loading="lazy"
+          width="640"
+          height="800"
+        >
+        {%- if settings.card_show_secondary_image and card_product.media[1] != blank -%}
+          <img
+            src="{{ card_product.media[1] | image_url: width: 640 }}"
+            alt="{{ card_product.title | escape }}"
+            loading="lazy"
+            class="zm-card__secondary-img"
+            width="640"
+            height="800"
+          >
+        {%- endif -%}
+      {%- else -%}
+        <div class="zm-placeholder-svg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <circle cx="9" cy="10" r="1.5"></circle>
+            <path d="m21 16-5-5-6 6-2-2-5 5"></path>
+          </svg>
+          <span style="font-size:12px;">{{ card_product.type | default: 'Product' }}</span>
+        </div>
+      {%- endif -%}
+    </a>
+  </div>
+
+  <div class="zm-card__body">
+    {%- if settings.card_show_vendor and card_product.vendor != blank -%}
+      <span class="zm-card__vendor">{{ card_product.vendor | escape }}</span>
+    {%- endif -%}
+
+    <h3 class="zm-card__title">
+      <a href="{{ card_product.url }}">{{ card_product.title | escape }}</a>
+    </h3>
+
+    {% render 'price', product: card_product %}
+
+    {%- if settings.card_enable_quick_add -%}
+      <div class="zm-card__actions">
+        {%- if card_product.has_only_default_variant -%}
+          <form method="post" action="/cart/add" data-zm-product-form style="width:100%;">
+            <input type="hidden" name="id" value="{{ first_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button
+              type="submit"
+              class="zm-btn zm-btn--secondary zm-btn--sm zm-btn--full"
+              {% unless card_product.available %}disabled{% endunless %}
+            >
+              {%- if card_product.available -%}
+                {{ 'products.product.quick_add' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          </form>
+        {%- else -%}
+          <button
+            type="button"
+            class="zm-btn zm-btn--secondary zm-btn--sm zm-btn--full"
+            data-zm-quick-view="{{ card_product.handle }}"
+          >
+            {{ 'products.product.choose_options' | t }}
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>

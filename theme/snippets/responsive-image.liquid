@@ -1,0 +1,24 @@
+{%- assign img_sizes = sizes | default: '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw' -%}
+{%- assign img_loading = loading | default: 'lazy' -%}
+{%- assign img_alt = alt | default: image.alt | default: '' | escape -%}
+{%- assign max_w = width | default: 1200 -%}
+
+{%- if image != blank -%}
+  <img
+    src="{{ image | image_url: width: max_w }}"
+    srcset="
+      {{ image | image_url: width: 360 }} 360w,
+      {{ image | image_url: width: 540 }} 540w,
+      {{ image | image_url: width: 720 }} 720w,
+      {{ image | image_url: width: 960 }} 960w,
+      {{ image | image_url: width: 1200 }} 1200w
+    "
+    sizes="{{ img_sizes }}"
+    alt="{{ img_alt }}"
+    width="{{ image.width | default: max_w }}"
+    height="{{ image.height | default: max_w }}"
+    loading="{{ img_loading }}"
+    {%- if fetchpriority != blank -%}fetchpriority="{{ fetchpriority }}"{%- endif -%}
+    {%- if class != blank -%}class="{{ class }}"{%- endif -%}
+  >
+{%- endif -%}

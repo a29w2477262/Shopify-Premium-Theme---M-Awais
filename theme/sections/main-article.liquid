@@ -1,0 +1,87 @@
+<article class="zm-section" style="padding-top:20px;">
+  <div class="zm-container" style="max-width:820px;">
+    {% render 'breadcrumbs' %}
+    <header style="margin-bottom:24px;">
+      <p class="zm-eyebrow">
+        {{ article.published_at | date: '%b %d, %Y' }}
+        {%- if article.author != blank -%} &middot; {{ article.author | escape }}{%- endif -%}
+      </p>
+      <h1 class="zm-h1" style="margin-bottom:16px;">{{ article.title | escape }}</h1>
+      <button type="button" class="zm-btn zm-btn--secondary zm-btn--sm" data-zm-copy-link="{{ shop.url }}{{ article.url }}">
+        {% render 'icon', name: 'share', size: 15 %}
+        <span>{{ 'general.social.share' | t }}</span>
+      </button>
+    </header>
+
+    {%- if article.image -%}
+      <div class="zm-hero__media" style="margin-bottom:28px;">
+        {% render 'responsive-image', image: article.image, alt: article.title, sizes: '(min-width: 820px) 820px, 100vw', loading: 'eager' %}
+      </div>
+    {%- endif -%}
+
+    <div class="rte">
+      {{ article.content }}
+    </div>
+
+    {%- if blog.previous_article or blog.next_article -%}
+      <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;gap:16px;margin-top:36px;padding-top:24px;border-top:1px solid var(--zm-border);">
+        {%- if blog.previous_article -%}
+          <a href="{{ blog.previous_article.url }}" class="zm-link-arrow">&larr; {{ 'blogs.article.previous_post' | t }}</a>
+        {%- else -%}
+          <span></span>
+        {%- endif -%}
+        {%- if blog.next_article -%}
+          <a href="{{ blog.next_article.url }}" class="zm-link-arrow">{{ 'blogs.article.next_post' | t }} &rarr;</a>
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+
+    {%- if blog.comments_enabled? -%}
+      <div style="margin-top:40px;padding-top:28px;border-top:1px solid var(--zm-border);">
+        <h2 class="zm-h3" style="margin-bottom:16px;">{{ 'blogs.article.comments.title' | t }} ({{ article.comments_count }})</h2>
+        {%- for comment in article.comments -%}
+          <div class="zm-card" style="padding:16px;margin-bottom:12px;">
+            <p style="font-weight:600;margin:0 0 6px;">{{ comment.author | escape }}</p>
+            <div class="zm-muted" style="font-size:14px;">{{ comment.content }}</div>
+          </div>
+        {%- endfor -%}
+
+        <div class="zm-card" style="padding:24px;margin-top:20px;">
+          <h3 class="zm-h4" style="margin-bottom:14px;">{{ 'blogs.article.comments.leave_comment' | t }}</h3>
+          {% form 'new_comment', article %}
+            {%- if form.posted_successfully? -%}
+              <p class="zm-badge" style="border-color:var(--zm-success);color:var(--zm-success);">{{ 'blogs.article.comments.success' | t }}</p>
+            {%- else -%}
+              {{ form.errors | default_errors }}
+              <div class="zm-grid zm-grid--2" style="margin-bottom:12px;">
+                <div class="zm-field">
+                  <label for="CommentAuthor" class="zm-label">{{ 'blogs.article.comments.name' | t }}</label>
+                  <input id="CommentAuthor" type="text" name="comment[author]" class="zm-input" required>
+                </div>
+                <div class="zm-field">
+                  <label for="CommentEmail" class="zm-label">{{ 'blogs.article.comments.email' | t }}</label>
+                  <input id="CommentEmail" type="email" name="comment[email]" class="zm-input" required>
+                </div>
+              </div>
+              <div class="zm-field" style="margin-bottom:14px;">
+                <label for="CommentBody" class="zm-label">{{ 'blogs.article.comments.message' | t }}</label>
+                <textarea id="CommentBody" name="comment[body]" class="zm-textarea" required></textarea>
+              </div>
+              {%- if blog.moderated? -%}
+                <p class="zm-muted" style="font-size:12px;margin:0 0 12px;">{{ 'blogs.article.comments.moderated' | t }}</p>
+              {%- endif -%}
+              <button type="submit" class="zm-btn zm-btn--primary">{{ 'blogs.article.comments.post' | t }}</button>
+            {%- endif -%}
+          {% endform %}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article content",
+  "settings": []
+}
+{% endschema %}

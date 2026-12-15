@@ -1,0 +1,28 @@
+<nav class="zm-breadcrumbs" aria-label="{{ 'general.breadcrumbs.aria_label' | t }}">
+  <ol>
+    <li><a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t }}</a></li>
+    {%- if template.name == 'collection' -%}
+      {%- if collection.handle != 'all' -%}
+        <li><a href="{{ routes.all_products_collection_url }}">{{ 'sections.collection.title' | t }}</a></li>
+      {%- endif -%}
+      <li aria-current="page">{{ collection.title | escape }}</li>
+    {%- elsif template.name == 'product' -%}
+      <li><a href="{{ routes.all_products_collection_url }}">{{ 'sections.collection.title' | t }}</a></li>
+      {%- if collection -%}
+        <li><a href="{{ collection.url }}">{{ collection.title | escape }}</a></li>
+      {%- endif -%}
+      <li aria-current="page">{{ product.title | escape }}</li>
+    {%- elsif template.name == 'article' -%}
+      <li><a href="{{ blog.url }}">{{ blog.title | escape }}</a></li>
+      <li aria-current="page">{{ article.title | escape }}</li>
+    {%- elsif template.name == 'blog' -%}
+      <li aria-current="page">{{ blog.title | escape }}</li>
+    {%- elsif template.name == 'page' -%}
+      <li aria-current="page">{{ page.title | escape }}</li>
+    {%- elsif template.name == 'search' -%}
+      <li aria-current="page">{{ 'general.search.search' | t }}</li>
+    {%- elsif template.name == 'cart' -%}
+      <li aria-current="page">{{ 'sections.cart.title' | t }}</li>
+    {%- endif -%}
+  </ol>
+</nav>

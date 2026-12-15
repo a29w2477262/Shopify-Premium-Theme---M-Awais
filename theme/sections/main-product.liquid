@@ -1,0 +1,302 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<section
+  class="zm-section"
+  style="padding-top:20px;"
+  data-zm-variant-container
+  data-zm-track-recent='{"handle":{{ product.handle | json }},"title":{{ product.title | json }},"price":{{ current_variant.price | money | json }},"vendor":{{ product.vendor | json }},"url":{{ product.url | json }}}'
+>
+  <div class="zm-container">
+    {% render 'breadcrumbs' %}
+
+    <div class="zm-pdp">
+      <div class="zm-pdp__gallery" data-zm-gallery>
+        <div class="zm-pdp__main-media">
+          {%- if product.featured_media != blank -%}
+            <img
+              src="{{ product.featured_media | image_url: width: 1200 }}"
+              srcset="{{ product.featured_media | image_url: width: 540 }} 540w, {{ product.featured_media | image_url: width: 960 }} 960w, {{ product.featured_media | image_url: width: 1200 }} 1200w"
+              sizes="(min-width: 960px) 50vw, 100vw"
+              alt="{{ product.featured_media.alt | default: product.title | escape }}"
+              width="{{ product.featured_media.width | default: 1000 }}"
+              height="{{ product.featured_media.height | default: 1200 }}"
+              data-zm-gallery-main
+              loading="eager"
+              fetchpriority="high"
+              style="width:100%;height:100%;object-fit:cover;"
+            >
+          {%- else -%}
+            <div class="zm-placeholder-svg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <circle cx="9" cy="10" r="1.5"></circle>
+                <path d="m21 16-5-5-6 6-2-2-5 5"></path>
+              </svg>
+              <span>{{ product.type | default: 'Product media' }} — upload in Shopify Admin</span>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if product.media.size > 1 -%}
+          <div class="zm-pdp__thumbs">
+            {%- for media in product.media -%}
+              <button
+                type="button"
+                class="zm-pdp__thumb"
+                aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                data-zm-gallery-thumb
+                data-src="{{ media | image_url: width: 1200 }}"
+                aria-label="View media {{ forloop.index }}"
+              >
+                <img src="{{ media | image_url: width: 200 }}" alt="{{ media.alt | default: product.title | escape }}" width="200" height="240" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div>
+        {%- if product.vendor != blank -%}
+          <p class="zm-eyebrow">{{ product.vendor | escape }}</p>
+        {%- endif -%}
+        <h1 class="zm-h2" style="margin-bottom:10px;">{{ product.title | escape }}</h1>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px;">
+          <div class="zm-price" style="font-size:20px;" data-zm-pdp-price>
+            {{ current_variant.price | money }}
+          </div>
+          <span class="zm-price__compare" data-zm-pdp-compare {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>
+            {{ current_variant.compare_at_price | money }}
+          </span>
+          <span class="zm-badge zm-badge--sale" data-zm-pdp-sale-badge {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>
+            {{ 'products.product.price.on_sale' | t }}
+          </span>
+        </div>
+
+        <p class="zm-muted" style="font-size:13px;margin:0 0 18px;">
+          {{ 'products.product.sku' | t }}: <span data-zm-pdp-sku>{{ current_variant.sku | default: '—' }}</span>
+          &middot;
+          <span data-zm-pdp-availability>
+            {%- if current_variant.available -%}
+              {%- if current_variant.inventory_management and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= 5 -%}
+                <span style="color:var(--zm-ink);font-weight:600;">{{ 'products.product.inventory.low_stock' | t: count: current_variant.inventory_quantity }}</span>
+              {%- else -%}
+                <span style="color:var(--zm-success);font-weight:600;">{{ 'products.product.inventory.in_stock' | t }}</span>
+              {%- endif -%}
+            {%- else -%}
+              <span style="color:var(--zm-sale);font-weight:600;">{{ 'products.product.inventory.out_of_stock' | t }}</span>
+            {%- endif -%}
+          </span>
+        </p>
+
+        {% form 'product', product, data-zm-product-form: '' %}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <div style="margin-bottom:16px;" data-zm-option-group data-option-index="{{ forloop.index0 }}">
+                <div class="zm-label" style="margin-bottom:8px;">{{ option.name | escape }}</div>
+                <div class="zm-option-pills" role="radiogroup" aria-label="{{ option.name | escape }}">
+                  {%- for value in option.values -%}
+                    <button
+                      type="button"
+                      class="zm-option-pill {% if option.selected_value == value %}is-selected{% endif %}"
+                      role="radio"
+                      aria-checked="{% if option.selected_value == value %}true{% else %}false{% endif %}"
+                      data-zm-option-pill
+                      data-value="{{ value | escape }}"
+                    >
+                      {{ value | escape }}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <div style="display:flex;gap:10px;align-items:center;margin-top:20px;">
+            <label for="zm-pdp-qty" class="zm-sr-only">{{ 'products.product.quantity' | t }}</label>
+            <input id="zm-pdp-qty" type="number" name="quantity" min="1" value="1" class="zm-input" style="width:88px;">
+            <button
+              type="submit"
+              class="zm-btn zm-btn--primary"
+              style="flex:1;"
+              data-zm-atc-btn
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {%- if current_variant.available -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          </div>
+
+          {%- if section.settings.show_dynamic_checkout -%}
+            <div style="margin-top:10px;">
+              {{ form | payment_button }}
+            </div>
+          {%- endif -%}
+
+          <p class="zm-muted" style="font-size:13px;margin:10px 0 0;" role="status" data-zm-form-status></p>
+        {% endform %}
+
+        {%- if current_variant.store_availabilities.size > 0 -%}
+          {%- assign pick_up = current_variant.store_availabilities.first -%}
+          <div class="zm-card" style="padding:12px 14px;margin-top:14px;background:var(--zm-surface-subtle);">
+            <p style="font-size:13px;font-weight:600;margin:0;">
+              {%- if pick_up.available -%}
+                {{ 'products.product.pickup.available_at' | t: location: pick_up.location.name }}
+              {%- else -%}
+                {{ 'products.product.pickup.unavailable_at' | t: location: pick_up.location.name }}
+              {%- endif -%}
+            </p>
+            {%- if pick_up.available and pick_up.pick_up_time != blank -%}
+              <p class="zm-muted" style="font-size:12px;margin:4px 0 0;">
+                {{ 'products.product.pickup.ready_time' | t: time: pick_up.pick_up_time }}
+              </p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+          {%- if settings.enable_wishlist -%}
+            <button
+              type="button"
+              class="zm-btn zm-btn--secondary zm-btn--sm"
+              aria-pressed="false"
+              data-zm-wishlist-toggle="{{ product.handle }}"
+              data-title="{{ product.title | escape }}"
+              data-price="{{ current_variant.price | money | escape }}"
+              data-vendor="{{ product.vendor | escape }}"
+              data-type="{{ product.type | escape }}"
+              data-url="{{ product.url }}"
+              data-available="{{ product.available }}"
+            >
+              {% render 'icon', name: 'heart', size: 15 %}
+              <span>{{ 'products.product.save_to_wishlist' | t }}</span>
+            </button>
+          {%- endif -%}
+          {%- if settings.enable_compare -%}
+            <button
+              type="button"
+              class="zm-btn zm-btn--secondary zm-btn--sm"
+              aria-pressed="false"
+              data-zm-compare-toggle="{{ product.handle }}"
+              data-title="{{ product.title | escape }}"
+              data-price="{{ current_variant.price | money | escape }}"
+              data-vendor="{{ product.vendor | escape }}"
+              data-type="{{ product.type | escape }}"
+              data-url="{{ product.url }}"
+              data-available="{{ product.available }}"
+            >
+              {% render 'icon', name: 'compare', size: 15 %}
+              <span>{{ 'products.product.compare' | t }}</span>
+            </button>
+          {%- endif -%}
+          <button type="button" class="zm-btn zm-btn--ghost zm-btn--sm" data-zm-copy-link="{{ shop.url }}{{ product.url }}">
+            {% render 'icon', name: 'share', size: 15 %}
+            <span>{{ 'general.social.share' | t }}</span>
+          </button>
+        </div>
+
+        {%- if product.description != blank -%}
+          <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--zm-border);">
+            {{ product.description }}
+          </div>
+        {%- endif -%}
+
+        <div class="zm-accordion" style="margin-top:24px;">
+          {%- if product.metafields.custom.specifications != blank -%}
+            <details open>
+              <summary>
+                <span>Specifications</span>
+                {% render 'icon', name: 'chevron-down', size: 16 %}
+              </summary>
+              <div class="zm-accordion__content">{{ product.metafields.custom.specifications }}</div>
+            </details>
+          {%- endif -%}
+          {%- if product.metafields.custom.materials_care != blank -%}
+            <details>
+              <summary>
+                <span>Materials &amp; Care</span>
+                {% render 'icon', name: 'chevron-down', size: 16 %}
+              </summary>
+              <div class="zm-accordion__content">{{ product.metafields.custom.materials_care }}</div>
+            </details>
+          {%- endif -%}
+
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'collapsible_tab' -%}
+                <details {{ block.shopify_attributes }}>
+                  <summary>
+                    <span>{{ block.settings.heading | escape }}</span>
+                    {% render 'icon', name: 'chevron-down', size: 16 %}
+                  </summary>
+                  <div class="zm-accordion__content">
+                    {{ block.settings.content }}
+                  </div>
+                </details>
+              {%- when '@app' -%}
+                <div style="padding-block:16px;" {{ block.shopify_attributes }}>
+                  {% render block %}
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-zm-variants-json>
+    {{ product.variants | json }}
+  </script>
+
+  <div class="zm-sticky-atc">
+    <div style="min-width:0;">
+      <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ product.title | escape }}</div>
+      <div style="font-size:13px;" class="zm-muted" data-zm-sticky-price>{{ current_variant.price | money }}</div>
+    </div>
+    <button
+      type="button"
+      class="zm-btn zm-btn--primary zm-btn--sm"
+      data-zm-sticky-atc-btn
+      onclick="document.querySelector('[data-zm-atc-btn]')?.click();"
+      {% unless current_variant.available %}disabled{% endunless %}
+    >
+      {%- if current_variant.available -%}
+        {{ 'products.product.add_to_cart' | t }}
+      {%- else -%}
+        {{ 'products.product.sold_out' | t }}
+      {%- endif -%}
+    </button>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show dynamic checkout button",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collapsible_tab",
+      "name": "Accordion row",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Specifications & Materials" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Connect a product metafield or enter verified specifications in Shopify Admin.</p>" }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

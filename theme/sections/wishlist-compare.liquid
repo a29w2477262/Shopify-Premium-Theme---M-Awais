@@ -1,0 +1,31 @@
+<section class="zm-section" style="padding-top:20px;">
+  <div class="zm-container">
+    {% render 'breadcrumbs' %}
+    <h1 class="zm-h1" style="margin-bottom:10px;">{{ 'wishlist_compare.wishlist_title' | t }}</h1>
+    <p class="zm-muted" style="margin:0 0 28px;max-width:65ch;">
+      {{ 'wishlist_compare.wishlist_storage_notice' | t }}
+    </p>
+
+    <div style="margin-bottom:48px;">
+      <h2 class="zm-h3" style="margin-bottom:16px;">{{ 'wishlist_compare.wishlist_title' | t }}</h2>
+      <div id="zm-wishlist-grid" class="zm-grid zm-grid--4"></div>
+    </div>
+
+    <div style="margin-bottom:48px;">
+      <h2 class="zm-h3" style="margin-bottom:16px;">{{ 'wishlist_compare.compare_title' | t }}</h2>
+      <div id="zm-compare-table"></div>
+    </div>
+
+    <div>
+      <h2 class="zm-h3" style="margin-bottom:16px;">{{ 'wishlist_compare.recently_viewed_title' | t }}</h2>
+      <div id="zm-recently-viewed-grid" class="zm-grid zm-grid--4"></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wishlist & Compare",
+  "settings": []
+}
+{% endschema %}

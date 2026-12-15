@@ -1,0 +1,59 @@
+<section class="zm-section" style="padding-top:20px;">
+  <div class="zm-container">
+    {% render 'breadcrumbs' %}
+    <h1 class="zm-h1" style="margin-bottom:16px;">{{ blog.title | escape }}</h1>
+
+    {%- if blog.all_tags.size > 0 -%}
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;">
+        <a href="{{ blog.url }}" class="zm-badge" style="text-decoration:none;padding:6px 12px;">{{ 'blogs.article.all_topics' | t }}</a>
+        {%- for tag in blog.all_tags -%}
+          <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="zm-badge" style="text-decoration:none;padding:6px 12px;">{{ tag | escape }}</a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if blog.articles.size > 0 -%}
+      {%- paginate blog.articles by 9 -%}
+        <div class="zm-grid zm-grid--3">
+          {%- for article in blog.articles -%}
+            <article class="zm-card">
+              <a href="{{ article.url }}" style="display:block;" class="zm-card__media zm-card__media--landscape">
+                {%- if article.image -%}
+                  {% render 'responsive-image', image: article.image, alt: article.title, sizes: '(min-width: 1024px) 33vw, 100vw' %}
+                {%- else -%}
+                  <div class="zm-placeholder-svg"><span>Editorial</span></div>
+                {%- endif -%}
+              </a>
+              <div class="zm-card__body">
+                <span class="zm-muted" style="font-size:12px;">{{ article.published_at | date: '%b %d, %Y' }}</span>
+                <h2 class="zm-h4"><a href="{{ article.url }}" style="text-decoration:none;">{{ article.title | escape }}</a></h2>
+                <p class="zm-muted" style="font-size:14px;margin:0;">{{ article.excerpt_or_content | strip_html | truncate: 130 }}</p>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav aria-label="{{ 'general.pagination.label' | t }}" style="display:flex;justify-content:center;gap:8px;margin-top:36px;">
+            {%- if paginate.previous -%}
+              <a href="{{ paginate.previous.url }}" class="zm-btn zm-btn--secondary zm-btn--sm">{{ 'general.pagination.previous' | t }}</a>
+            {%- endif -%}
+            <span class="zm-btn zm-btn--ghost zm-btn--sm">{{ paginate.current_page }} / {{ paginate.pages }}</span>
+            {%- if paginate.next -%}
+              <a href="{{ paginate.next.url }}" class="zm-btn zm-btn--secondary zm-btn--sm">{{ 'general.pagination.next' | t }}</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- else -%}
+      <p class="zm-muted">No articles published in this blog yet.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,24 @@
+<aside id="zm-search-drawer" class="zm-drawer" role="dialog" aria-modal="true" aria-label="{{ 'general.search.search' | t }}" hidden>
+  <div class="zm-drawer__header">
+    <h2 class="zm-h4">{{ 'general.search.search' | t }}</h2>
+    <button type="button" class="zm-icon-btn" aria-label="{{ 'general.accessibility.close' | t }}" data-zm-close>
+      {% render 'icon', name: 'close', size: 20 %}
+    </button>
+  </div>
+  <div class="zm-drawer__body">
+    <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex;gap:8px;">
+      <label class="zm-sr-only" for="zm-predictive-input">{{ 'general.search.search' | t }}</label>
+      <input
+        id="zm-predictive-input"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        autocomplete="off"
+        class="zm-input"
+      >
+      <button type="submit" class="zm-btn zm-btn--primary">{{ 'general.search.submit' | t }}</button>
+    </form>
+    <div id="zm-predictive-results" aria-live="polite"></div>
+  </div>
+</aside>

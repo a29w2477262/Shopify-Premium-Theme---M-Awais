@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page"
+    },
+    "faq": {
+      "type": "faq-accordion",
+      "blocks": {
+        "q1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>Use the tracking link in your Shopify shipping confirmation email or sign in to your customer account.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How can I reach customer support?",
+            "answer": "<p>Email us at Canadiannasirali@gmail.com or submit the contact form on our Support page.</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q2"],
+      "settings": {
+        "heading": "Frequently asked questions"
+      }
+    }
+  },
+  "order": ["main", "faq"]
+}

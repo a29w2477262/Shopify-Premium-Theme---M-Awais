@@ -1,0 +1,83 @@
+<section class="zm-section" style="padding-top:20px;">
+  <div class="zm-container">
+    {% render 'breadcrumbs' %}
+    <h1 class="zm-h1" style="margin-bottom:20px;">{{ 'general.search.search' | t }}</h1>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex;gap:10px;max-width:620px;margin-bottom:28px;">
+      <label class="zm-sr-only" for="zm-search-page-input">{{ 'general.search.search' | t }}</label>
+      <input
+        id="zm-search-page-input"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        class="zm-input"
+      >
+      <button type="submit" class="zm-btn zm-btn--primary">{{ 'general.search.submit' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      <div class="zm-toolbar">
+        <span class="zm-muted" style="font-size:14px;">
+          {{ 'general.search.results_count' | t: count: search.results_count }}
+        </span>
+        {%- if search.sort_options.size > 0 -%}
+          <form method="get" action="{{ routes.search_url }}" style="display:flex;align-items:center;gap:8px;">
+            <input type="hidden" name="q" value="{{ search.terms | escape }}">
+            <label for="zm-search-sort" class="zm-label">{{ 'sections.collection.sort_by' | t }}</label>
+            <select id="zm-search-sort" name="sort_by" class="zm-select" style="width:auto;min-height:38px;" data-zm-auto-submit>
+              {%- for option in search.sort_options -%}
+                <option value="{{ option.value }}" {% if option.value == search.sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
+              {%- endfor -%}
+            </select>
+          </form>
+        {%- endif -%}
+      </div>
+
+      {%- if search.results_count > 0 -%}
+        {%- paginate search.results by 12 -%}
+          <div class="zm-grid zm-grid--4">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- else -%}
+                <article class="zm-card">
+                  <div class="zm-card__body">
+                    <span class="zm-badge">{{ item.object_type | capitalize }}</span>
+                    <h2 class="zm-card__title"><a href="{{ item.url }}">{{ item.title | escape }}</a></h2>
+                    <p class="zm-muted" style="font-size:13px;">{{ item.content | strip_html | truncate: 110 }}</p>
+                  </div>
+                </article>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+          {%- if paginate.pages > 1 -%}
+            <nav aria-label="{{ 'general.pagination.label' | t }}" style="display:flex;justify-content:center;gap:8px;margin-top:36px;">
+              {%- if paginate.previous -%}
+                <a href="{{ paginate.previous.url }}" class="zm-btn zm-btn--secondary zm-btn--sm">{{ 'general.pagination.previous' | t }}</a>
+              {%- endif -%}
+              <span class="zm-btn zm-btn--ghost zm-btn--sm">{{ paginate.current_page }} / {{ paginate.pages }}</span>
+              {%- if paginate.next -%}
+                <a href="{{ paginate.next.url }}" class="zm-btn zm-btn--secondary zm-btn--sm">{{ 'general.pagination.next' | t }}</a>
+              {%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- endpaginate -%}
+      {%- else -%}
+        <div class="zm-card" style="padding:36px;text-align:center;">
+          <p style="font-weight:600;margin:0 0 8px;">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+          <p class="zm-muted" style="margin:0 0 20px;">{{ 'general.search.no_results_hint' | t }}</p>
+          <a href="/collections" class="zm-btn zm-btn--secondary">Browse all categories</a>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": []
+}
+{% endschema %}

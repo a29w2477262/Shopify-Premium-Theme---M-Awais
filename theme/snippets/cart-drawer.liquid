@@ -1,0 +1,37 @@
+<aside id="zm-cart-drawer" class="zm-drawer" role="dialog" aria-modal="true" aria-label="{{ 'sections.cart.title' | t }}" hidden>
+  <div class="zm-drawer__header">
+    <h2 class="zm-h4">{{ 'sections.cart.title' | t }}</h2>
+    <button type="button" class="zm-icon-btn" aria-label="{{ 'general.accessibility.close' | t }}" data-zm-close>
+      {% render 'icon', name: 'close', size: 20 %}
+    </button>
+  </div>
+
+  <div id="zm-cart-drawer-body" class="zm-drawer__body">
+    <p class="zm-muted">{{ 'general.accessibility.loading' | t }}...</p>
+  </div>
+
+  <div id="zm-cart-drawer-footer" class="zm-drawer__footer" hidden>
+    {%- if settings.cart_enable_note -%}
+      <div class="zm-field" style="margin-bottom:12px;">
+        <label for="zm-drawer-note" class="zm-label" style="font-size:12px;">{{ 'sections.cart.note_label' | t }}</label>
+        <input id="zm-drawer-note" type="text" class="zm-input" style="min-height:38px;" placeholder="{{ 'sections.cart.note_placeholder' | t }}" data-zm-cart-note>
+      </div>
+    {%- endif -%}
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span style="font-weight:600;">{{ 'sections.cart.subtotal' | t }}</span>
+      <span id="zm-cart-drawer-subtotal" style="font-weight:700;font-size:18px;">{{ cart.total_price | money }}</span>
+    </div>
+    <p class="zm-muted" style="font-size:12px;margin:0 0 14px;">{{ 'sections.cart.taxes_shipping_note' | t }}</p>
+    <div style="display:grid;gap:8px;">
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="zm-btn zm-btn--primary zm-btn--full">
+          {{ 'sections.cart.checkout' | t }}
+        </button>
+      </form>
+      <a href="{{ routes.cart_url }}" class="zm-btn zm-btn--secondary zm-btn--full">
+        {{ 'sections.cart.view_cart' | t }}
+      </a>
+    </div>
+  </div>
+</aside>

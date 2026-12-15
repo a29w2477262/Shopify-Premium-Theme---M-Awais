@@ -1,0 +1,55 @@
+<section class="zm-section">
+  <div class="zm-container">
+    {%- assign spotlight = all_products[section.settings.product] -%}
+    {%- if spotlight != blank -%}
+      {%- assign current_variant = spotlight.selected_or_first_available_variant -%}
+      <div class="zm-card" style="padding:clamp(20px,3vw,40px);">
+        <div class="zm-pdp" data-zm-variant-container>
+          <div class="zm-pdp__main-media">
+            {%- if spotlight.featured_media != blank -%}
+              {% render 'responsive-image', image: spotlight.featured_media, alt: spotlight.title, sizes: '(min-width: 960px) 45vw, 100vw' %}
+            {%- else -%}
+              <div class="zm-placeholder-svg"><span>{{ spotlight.type | default: 'Featured Product' }}</span></div>
+            {%- endif -%}
+          </div>
+          <div>
+            {%- if section.settings.eyebrow != blank -%}
+              <p class="zm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            <h2 class="zm-h2" style="margin-bottom:10px;"><a href="{{ spotlight.url }}" style="text-decoration:none;">{{ spotlight.title | escape }}</a></h2>
+            <div class="zm-price" style="font-size:18px;margin-bottom:16px;" data-zm-pdp-price>{{ current_variant.price | money }}</div>
+            <p class="zm-muted" style="font-size:14px;margin:0 0 20px;">{{ spotlight.description | strip_html | truncate: 220 }}</p>
+            {% form 'product', spotlight, data-zm-product-form: '' %}
+              <input type="hidden" name="id" value="{{ current_variant.id }}">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <button type="submit" class="zm-btn zm-btn--primary" data-zm-atc-btn {% unless current_variant.available %}disabled{% endunless %}>
+                  {%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+                </button>
+                <a href="{{ spotlight.url }}" class="zm-btn zm-btn--secondary">{{ 'products.product.view_full_details' | t }}</a>
+              </div>
+              <p class="zm-muted" style="font-size:13px;margin:8px 0 0;" data-zm-form-status></p>
+            {% endform %}
+          </div>
+          <script type="application/json" data-zm-variants-json>{{ spotlight.variants | json }}</script>
+        </div>
+      </div>
+    {%- else -%}
+      <div class="zm-card" style="padding:32px;text-align:center;">
+        <p class="zm-muted" style="margin:0;">Select a product in Theme Editor to display a Featured Product spotlight.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured product",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Featured product" },
+    { "type": "product", "id": "product", "label": "Product" }
+  ],
+  "presets": [
+    { "name": "Featured product" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,79 @@
+<section class="zm-section">
+  <div class="zm-container">
+    <div class="zm-section-header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="zm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="zm-h2">{{ section.settings.heading | escape }}</h2>
+      </div>
+      <a href="/collections" class="zm-link-arrow">View all categories</a>
+    </div>
+
+    <div class="zm-grid zm-grid--4">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign col = collections[block.settings.collection] -%}
+          <a href="{{ col.url | default: '/collections' }}" class="zm-card" style="text-decoration:none;" {{ block.shopify_attributes }}>
+            <div class="zm-card__media zm-card__media--square">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ col.title | default: block.settings.label | escape }}" width="600" height="600" loading="lazy">
+              {%- elsif col.image != blank -%}
+                <img src="{{ col.image | image_url: width: 600 }}" alt="{{ col.title | escape }}" width="600" height="600" loading="lazy">
+              {%- else -%}
+                <div class="zm-placeholder-svg">
+                  <span style="font-size:13px;font-weight:600;">{{ block.settings.label | default: col.title | default: 'Category' | escape }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+            <div class="zm-card__body">
+              <h3 class="zm-card__title">{{ block.settings.label | default: col.title | default: 'Select collection' | escape }}</h3>
+              {%- if col != blank -%}
+                <span class="zm-muted" style="font-size:12px;">{{ col.products_count }} items</span>
+              {%- endif -%}
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for col in collections limit: 4 -%}
+          <a href="{{ col.url }}" class="zm-card" style="text-decoration:none;">
+            <div class="zm-card__media zm-card__media--square">
+              <div class="zm-placeholder-svg">
+                <span style="font-size:13px;font-weight:600;">{{ col.title | escape }}</span>
+              </div>
+            </div>
+            <div class="zm-card__body">
+              <h3 class="zm-card__title">{{ col.title | escape }}</h3>
+              <span class="zm-muted" style="font-size:12px;">{{ col.products_count }} items</span>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured categories",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Departments" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Explore categories" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category tile",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Custom label (optional)" },
+        { "type": "image_picker", "id": "image", "label": "Custom image (optional)" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    { "name": "Featured categories" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,35 @@
+<section class="zm-section" style="padding-top:20px;">
+  <div class="zm-container">
+    <h1 class="zm-h1" style="margin-bottom:24px;">{{ 'sections.collection.all_categories' | t }}</h1>
+    {%- if collections.size > 0 -%}
+      <div class="zm-grid zm-grid--4">
+        {%- for col in collections -%}
+          <a href="{{ col.url }}" class="zm-card" style="text-decoration:none;">
+            <div class="zm-card__media zm-card__media--square">
+              {%- if col.image != blank -%}
+                <img src="{{ col.image | image_url: width: 600 }}" alt="{{ col.title | escape }}" width="600" height="600" loading="lazy">
+              {%- else -%}
+                <div class="zm-placeholder-svg">
+                  <span style="font-size:13px;font-weight:600;">{{ col.title | escape }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+            <div class="zm-card__body">
+              <h2 class="zm-card__title">{{ col.title | escape }}</h2>
+              <span class="zm-muted" style="font-size:12px;">{{ col.products_count }} items</span>
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="zm-muted">No collections created yet. Add collections in Shopify Admin &rarr; Products &rarr; Collections.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections directory",
+  "settings": []
+}
+{% endschema %}

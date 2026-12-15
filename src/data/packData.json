@@ -1,0 +1,1298 @@
+{
+  "project": {
+    "name": "Zuplex Mart",
+    "domain": "ZuplexMart.shop",
+    "platform": "Shopify Online Store 2.0",
+    "businessType": "Multi-category general e-commerce retail",
+    "contactEmail": "Canadiannasirali@gmail.com",
+    "sourceZip": "ZuplexMart_Shopify_64_Full_Length_Master_Prompts.zip",
+    "totalPrompts": 64,
+    "totalModules": 32
+  },
+  "repositoryAudit": {
+    "workspaceFiles": [
+      "README.md",
+      "ZuplexMart_Shopify_64_Full_Length_Master_Prompts.zip"
+    ],
+    "shopifyThemeDetected": false,
+    "stitchExportsDetected": false,
+    "missingDirectories": [
+      "layout/",
+      "templates/",
+      "sections/",
+      "snippets/",
+      "assets/",
+      "config/",
+      "locales/"
+    ]
+  },
+  "modules": [
+    {
+      "id": 0,
+      "code": "00",
+      "name": "Brand identity and design system",
+      "phase": "PHASE 1 \u2014 TECHNICAL FOUNDATION",
+      "executionOrder": 1,
+      "frontend": {
+        "filename": "ZM_00_00_Brand_Design_System_Google_Stitch_Frontend.txt",
+        "charCount": 29797,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_00_00_Brand_Design_System_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_00_00_Brand_Design_System_Google_AI_Studio_Backend.txt",
+        "charCount": 29768,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_00_00_Brand_Design_System_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Establish Zuplex Mart's visual language, tokens, components, art direction, typography, spacing, grids, imagery, responsive rules and component states.",
+      "scope": [
+        "brand direction and design rationale",
+        "color roles and accessible semantic palette",
+        "typography hierarchy and fallback strategy",
+        "spacing scale, grid, containers and breakpoints",
+        "buttons, links, form controls and validation states",
+        "cards, badges, chips, banners, drawers and modals",
+        "iconography, imagery and product photography direction",
+        "motion principles and reduced-motion behavior",
+        "theme editor mapping for all global design tokens",
+        "component inventory and developer handoff"
+      ]
+    },
+    {
+      "id": 30,
+      "code": "30",
+      "name": "Premium visual polish and anti-generic-AI review",
+      "phase": "PHASE 1 \u2014 TECHNICAL FOUNDATION",
+      "executionOrder": 2,
+      "frontend": {
+        "filename": "ZM_30_30_Anti_AI_Polish_Google_Stitch_Frontend.txt",
+        "charCount": 29838,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_30_30_Anti_AI_Polish_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_30_30_Anti_AI_Polish_Google_AI_Studio_Backend.txt",
+        "charCount": 29773,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_30_30_Anti_AI_Polish_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Critique and refine every design/implementation for human art direction and premium retail credibility.",
+      "scope": [
+        "distinctive but restrained art direction",
+        "grid, alignment and whitespace quality",
+        "typography, image crop and content density",
+        "avoid generic gradients, blobs and glass effects",
+        "avoid repeated cards and over-rounded UI",
+        "authentic imagery and editorial rhythm",
+        "realistic mobile composition",
+        "functional clarity and conversion hierarchy",
+        "reference comparison and deviation log",
+        "correction list and final signoff"
+      ]
+    },
+    {
+      "id": 1,
+      "code": "01",
+      "name": "Header, navigation and footer",
+      "phase": "PHASE 1 \u2014 TECHNICAL FOUNDATION",
+      "executionOrder": 3,
+      "frontend": {
+        "filename": "ZM_01_01_Header_Navigation_Footer_Google_Stitch_Frontend.txt",
+        "charCount": 29876,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_01_01_Header_Navigation_Footer_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_01_01_Header_Navigation_Footer_Google_AI_Studio_Backend.txt",
+        "charCount": 29743,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_01_01_Header_Navigation_Footer_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Design and implement the global site shell, announcement bar, logo, search, account/cart utilities, desktop navigation, mega menu, mobile drawer and footer.",
+      "scope": [
+        "announcement bar with dismissible and scheduled campaign-ready states",
+        "logo sizing, alternate logo and sticky header options",
+        "desktop navigation, nested menus and mega menu content blocks",
+        "mobile navigation drawer with nested levels and back navigation",
+        "search, account, cart and optional wishlist entry points",
+        "footer columns, newsletter, policy links, socials and contact details",
+        "country/language selector where Shopify Markets is configured",
+        "keyboard, hover, focus, active, expanded and mobile states",
+        "merchant settings for visibility, alignment, colors, spacing and menu sources",
+        "empty menu and missing-logo fallbacks"
+      ]
+    },
+    {
+      "id": 2,
+      "code": "02",
+      "name": "Homepage",
+      "phase": "PHASE 2 \u2014 CORE SHOPPING FUNCTIONALITY",
+      "executionOrder": 4,
+      "frontend": {
+        "filename": "ZM_02_02_Homepage_Google_Stitch_Frontend.txt",
+        "charCount": 29686,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_02_02_Homepage_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_02_02_Homepage_Google_AI_Studio_Backend.txt",
+        "charCount": 29699,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_02_02_Homepage_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Create a complete premium homepage using modular sections and real Shopify collection/product sources.",
+      "scope": [
+        "hero image, split hero and campaign banner variations",
+        "dynamic category/collection tiles without fixed taxonomy",
+        "featured, best-selling, new and curated collection sections",
+        "editorial storytelling, brand values and campaign modules",
+        "benefits/trust content only from verified merchant claims",
+        "reviews and testimonials only from genuine connected sources",
+        "blog/editorial, newsletter and footer transition",
+        "section presets, ordering, visibility, content and responsive assets",
+        "empty collection, no-image and hidden-section states",
+        "homepage merchandising strategy and conversion hierarchy"
+      ]
+    },
+    {
+      "id": 3,
+      "code": "03",
+      "name": "Shop all, catalog and collections",
+      "phase": "PHASE 2 \u2014 CORE SHOPPING FUNCTIONALITY",
+      "executionOrder": 5,
+      "frontend": {
+        "filename": "ZM_03_03_Catalog_Collections_Google_Stitch_Frontend.txt",
+        "charCount": 29949,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_03_03_Catalog_Collections_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_03_03_Catalog_Collections_Google_AI_Studio_Backend.txt",
+        "charCount": 29804,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_03_03_Catalog_Collections_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Build catalog landing, collection listing, category hierarchy, collection banner, product grid, filters, sorting and pagination.",
+      "scope": [
+        "Shop All and collection templates",
+        "merchant-managed collection hierarchy and menu presentation",
+        "collection title, description, image and optional editorial content",
+        "filters based on real available product attributes",
+        "sort options supported by Shopify search/collection behavior",
+        "desktop filter sidebar and mobile filter drawer",
+        "active filter chips, clear-all, result count and no-results state",
+        "grid density, columns, card style and pagination/load-more",
+        "SEO content and breadcrumbs",
+        "large catalog and empty collection handling"
+      ]
+    },
+    {
+      "id": 4,
+      "code": "04",
+      "name": "Product detail page",
+      "phase": "PHASE 2 \u2014 CORE SHOPPING FUNCTIONALITY",
+      "executionOrder": 6,
+      "frontend": {
+        "filename": "ZM_04_04_Product_Detail_Google_Stitch_Frontend.txt",
+        "charCount": 29684,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_04_04_Product_Detail_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_04_04_Product_Detail_Google_AI_Studio_Backend.txt",
+        "charCount": 29903,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_04_04_Product_Detail_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Create flexible product detail templates that support general merchandise and many product types.",
+      "scope": [
+        "product media gallery, thumbnails, video and zoom",
+        "title, vendor, SKU, price and valid compare-at price",
+        "variant selection for arbitrary option names and values",
+        "quantity, availability, add-to-cart and accelerated checkout handoff",
+        "product description, specifications, metafield content and accordions",
+        "shipping, returns, warranty and pickup content only when configured",
+        "reviews/Q&A app blocks and related products",
+        "mobile sticky purchase controls and gallery behavior",
+        "sold-out, unavailable variant, no-media and long-description states",
+        "merchant-configurable product information blocks and layout"
+      ]
+    },
+    {
+      "id": 5,
+      "code": "05",
+      "name": "Product cards, quick add and quick view",
+      "phase": "PHASE 2 \u2014 CORE SHOPPING FUNCTIONALITY",
+      "executionOrder": 7,
+      "frontend": {
+        "filename": "ZM_05_05_Product_Cards_Quick_View_Google_Stitch_Frontend.txt",
+        "charCount": 29912,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_05_05_Product_Cards_Quick_View_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_05_05_Product_Cards_Quick_View_Google_AI_Studio_Backend.txt",
+        "charCount": 29862,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_05_05_Product_Cards_Quick_View_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Build reusable product cards and quick actions for grids, carousels, search and recommendations.",
+      "scope": [
+        "image ratio, secondary image and image focal behavior",
+        "vendor, title, price, compare-at price and availability",
+        "badges sourced from valid data or explicit merchant settings",
+        "variant swatches only when product options support them",
+        "quick add that handles multi-variant selection safely",
+        "quick view modal with full accessible interactions",
+        "wishlist/compare controls only when real integration exists",
+        "card density, layout, hover/focus and mobile behavior",
+        "responsive image optimization and lazy loading",
+        "sold-out, unavailable and missing-image states"
+      ]
+    },
+    {
+      "id": 6,
+      "code": "06",
+      "name": "Search, predictive search and filters",
+      "phase": "PHASE 2 \u2014 CORE SHOPPING FUNCTIONALITY",
+      "executionOrder": 8,
+      "frontend": {
+        "filename": "ZM_06_06_Search_Filters_Google_Stitch_Frontend.txt",
+        "charCount": 29823,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_06_06_Search_Filters_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_06_06_Search_Filters_Google_AI_Studio_Backend.txt",
+        "charCount": 29779,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_06_06_Search_Filters_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Implement search discovery, autocomplete, search results, filters, sort, suggestions and empty states.",
+      "scope": [
+        "search overlay and dedicated results template",
+        "predictive search suggestions using Shopify-supported capabilities",
+        "product, collection, page and article result types as configured",
+        "keyboard navigation and screen-reader announcements",
+        "search filters and sorting backed by real Shopify data",
+        "recent/popular searches only if supported by real data and privacy rules",
+        "no-results recommendations and query correction affordances",
+        "mobile search, filter and sort interaction",
+        "loading, network error and no-match states",
+        "Search & Discovery configuration guide"
+      ]
+    },
+    {
+      "id": 7,
+      "code": "07",
+      "name": "Cart page and cart drawer",
+      "phase": "PHASE 2 \u2014 CORE SHOPPING FUNCTIONALITY",
+      "executionOrder": 9,
+      "frontend": {
+        "filename": "ZM_07_07_Cart_Google_Stitch_Frontend.txt",
+        "charCount": 29946,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_07_07_Cart_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_07_07_Cart_Google_AI_Studio_Backend.txt",
+        "charCount": 29891,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_07_07_Cart_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Build a synchronized Shopify cart drawer and/or cart page with clear line-item editing and checkout handoff.",
+      "scope": [
+        "line items, images, variants, selling plan when configured",
+        "quantity updates, remove and cart note",
+        "Shopify-calculated subtotal, discounts and total display",
+        "shipping threshold message only with merchant-configured valid threshold",
+        "recommendations only from configured data/app",
+        "empty cart and continue-shopping state",
+        "AJAX cart updates with error and success feedback",
+        "drawer focus management, escape behavior and mobile sizing",
+        "cart count synchronization across header and pages",
+        "checkout CTA linking to Shopify checkout without custom payment processing"
+      ]
+    },
+    {
+      "id": 8,
+      "code": "08",
+      "name": "Checkout branding and post-purchase",
+      "phase": "PHASE 3 \u2014 CHECKOUT AND CUSTOMER EXPERIENCE",
+      "executionOrder": 10,
+      "frontend": {
+        "filename": "ZM_08_08_Checkout_Post_Purchase_Google_Stitch_Frontend.txt",
+        "charCount": 29850,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_08_08_Checkout_Post_Purchase_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_08_08_Checkout_Post_Purchase_Google_AI_Studio_Backend.txt",
+        "charCount": 29844,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_08_08_Checkout_Post_Purchase_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Define the storefront-to-Shopify-checkout handoff, supported checkout branding and post-purchase experience.",
+      "scope": [
+        "checkout visual continuity and logo/color typography guidance",
+        "information, shipping and payment stage constraints",
+        "Shopify plan and checkout extensibility capability check",
+        "order confirmation and order-status entry points",
+        "order summary, support links and delivery details when available",
+        "accelerated checkout compatibility",
+        "app extension boundaries and testing",
+        "no custom card data collection or fake checkout",
+        "plan-dependent capability documentation",
+        "test-mode validation and launch checklist"
+      ]
+    },
+    {
+      "id": 9,
+      "code": "09",
+      "name": "Customer accounts",
+      "phase": "PHASE 3 \u2014 CHECKOUT AND CUSTOMER EXPERIENCE",
+      "executionOrder": 11,
+      "frontend": {
+        "filename": "ZM_09_09_Customer_Accounts_Google_Stitch_Frontend.txt",
+        "charCount": 29731,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_09_09_Customer_Accounts_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_09_09_Customer_Accounts_Google_AI_Studio_Backend.txt",
+        "charCount": 29682,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_09_09_Customer_Accounts_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Create account entry points and compatible customer account experience for Shopify's selected account model.",
+      "scope": [
+        "identify new versus legacy customer accounts first",
+        "sign-in and account entry points",
+        "orders list and order detail/status access",
+        "profile and address management links",
+        "account navigation and responsive presentation",
+        "optional app extensions for loyalty, wishlist, returns and subscriptions",
+        "privacy-safe customer data handling",
+        "authentication, logout and expired session states",
+        "account extension and theme boundary documentation",
+        "merchant setup and test cases"
+      ]
+    },
+    {
+      "id": 10,
+      "code": "10",
+      "name": "Wishlist, compare and recently viewed",
+      "phase": "PHASE 3 \u2014 CHECKOUT AND CUSTOMER EXPERIENCE",
+      "executionOrder": 12,
+      "frontend": {
+        "filename": "ZM_10_10_Wishlist_Compare_Recently_Viewed_Google_Stitch_Frontend.txt",
+        "charCount": 29879,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_10_10_Wishlist_Compare_Recently_Viewed_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_10_10_Wishlist_Compare_Recently_Viewed_Google_AI_Studio_Backend.txt",
+        "charCount": 29867,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_10_10_Wishlist_Compare_Recently_Viewed_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Design optional saved-product and comparison experiences with honest integration boundaries.",
+      "scope": [
+        "wishlist listing and empty state",
+        "guest and authenticated persistence model",
+        "remove, add-to-cart and optional share actions",
+        "product comparison fields and responsive comparison layout",
+        "recently viewed recommendations",
+        "app/theme integration choices and dependency mapping",
+        "avoid pretending local storage is cross-device synced",
+        "privacy and consent considerations",
+        "mobile usability and keyboard interactions",
+        "provider setup and acceptance tests"
+      ]
+    },
+    {
+      "id": 14,
+      "code": "14",
+      "name": "Reviews, ratings and product Q&A",
+      "phase": "PHASE 3 \u2014 CHECKOUT AND CUSTOMER EXPERIENCE",
+      "executionOrder": 13,
+      "frontend": {
+        "filename": "ZM_14_14_Reviews_QA_Google_Stitch_Frontend.txt",
+        "charCount": 29871,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_14_14_Reviews_QA_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_14_14_Reviews_QA_Google_AI_Studio_Backend.txt",
+        "charCount": 29819,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_14_14_Reviews_QA_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Integrate authentic reviews, ratings, Q&A and testimonials from a selected provider.",
+      "scope": [
+        "review summary and list",
+        "verified purchase label only if provider validates it",
+        "review sorting and filtering",
+        "review submission provider flow",
+        "product Q&A and answers",
+        "moderation and reported-content states",
+        "empty state and no-rating behavior",
+        "review app blocks and integration boundaries",
+        "accurate structured data without duplication",
+        "no fake or seeded reviews presented as genuine"
+      ]
+    },
+    {
+      "id": 15,
+      "code": "15",
+      "name": "Customer support, WhatsApp and order tracking",
+      "phase": "PHASE 3 \u2014 CHECKOUT AND CUSTOMER EXPERIENCE",
+      "executionOrder": 14,
+      "frontend": {
+        "filename": "ZM_15_15_Support_Tracking_Google_Stitch_Frontend.txt",
+        "charCount": 29882,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_15_15_Support_Tracking_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_15_15_Support_Tracking_Google_AI_Studio_Backend.txt",
+        "charCount": 29854,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_15_15_Support_Tracking_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Design support center, ticket entry, contact options and secure tracking links.",
+      "scope": [
+        "help center and FAQ entry",
+        "support form and ticket provider integration",
+        "WhatsApp entry only with merchant-supplied number",
+        "Shopify order status and tracking links",
+        "courier tracking app integration if selected",
+        "missing tracking, pending fulfillment and delivered states",
+        "mobile chat placement and accessibility",
+        "secure order data access and privacy",
+        "no invented courier or delivery event",
+        "support setup and dependency documentation"
+      ]
+    },
+    {
+      "id": 11,
+      "code": "11",
+      "name": "About, contact, FAQ and policy pages",
+      "phase": "PHASE 4 \u2014 CONTENT AND MARKETING",
+      "executionOrder": 15,
+      "frontend": {
+        "filename": "ZM_11_11_Informational_Pages_Google_Stitch_Frontend.txt",
+        "charCount": 29869,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_11_11_Informational_Pages_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_11_11_Informational_Pages_Google_AI_Studio_Backend.txt",
+        "charCount": 29860,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_11_11_Informational_Pages_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Build reusable informational page templates and verified contact/help content.",
+      "scope": [
+        "About, story, mission and brand pages",
+        "contact form and supplied email Canadiannasirali@gmail.com",
+        "FAQ accordions and categories",
+        "shipping, returns, refunds, warranty and payment information pages",
+        "privacy, terms, cookies and accessibility pages",
+        "size guide, store locator and how-to-order templates",
+        "long content, side navigation and editorial layouts",
+        "editable page sections and reusable blocks",
+        "no invented phone, address, hours or policy promises",
+        "legal content supplied/approved by merchant"
+      ]
+    },
+    {
+      "id": 12,
+      "code": "12",
+      "name": "Blog and editorial content",
+      "phase": "PHASE 4 \u2014 CONTENT AND MARKETING",
+      "executionOrder": 16,
+      "frontend": {
+        "filename": "ZM_12_12_Blog_Editorial_Google_Stitch_Frontend.txt",
+        "charCount": 29832,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_12_12_Blog_Editorial_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_12_12_Blog_Editorial_Google_AI_Studio_Backend.txt",
+        "charCount": 29774,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_12_12_Blog_Editorial_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Build Shopify blog index, article detail, buying guides and editorial commerce modules.",
+      "scope": [
+        "blog index and category/tag navigation",
+        "article hero, body typography and image captions",
+        "author and publication metadata only when real",
+        "table of contents for long-form articles",
+        "related articles and optional product recommendations",
+        "share controls and accessible reading experience",
+        "responsive image and content layout",
+        "SEO headings and metadata",
+        "empty blog and missing image states",
+        "merchant publishing workflow"
+      ]
+    },
+    {
+      "id": 13,
+      "code": "13",
+      "name": "Promotions, sale and gift cards",
+      "phase": "PHASE 4 \u2014 CONTENT AND MARKETING",
+      "executionOrder": 17,
+      "frontend": {
+        "filename": "ZM_13_13_Promotions_Gift_Cards_Google_Stitch_Frontend.txt",
+        "charCount": 29921,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_13_13_Promotions_Gift_Cards_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_13_13_Promotions_Gift_Cards_Google_AI_Studio_Backend.txt",
+        "charCount": 29872,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_13_13_Promotions_Gift_Cards_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Build campaign landing pages and promotion presentation driven by Shopify discount and gift card functionality.",
+      "scope": [
+        "sale and seasonal campaign templates",
+        "campaign hero, collection grid and editorial modules",
+        "valid sale pricing and discount messaging",
+        "countdown only from real merchant-configured end date",
+        "coupon instructions and terms area",
+        "gift card product presentation and Shopify purchase flow",
+        "bundle/upsell app integration where selected",
+        "expired campaign and unavailable offer states",
+        "merchant campaign content controls",
+        "no fabricated scarcity or discount claims"
+      ]
+    },
+    {
+      "id": 16,
+      "code": "16",
+      "name": "Newsletter, email and abandoned checkout",
+      "phase": "PHASE 4 \u2014 CONTENT AND MARKETING",
+      "executionOrder": 18,
+      "frontend": {
+        "filename": "ZM_16_16_Email_Marketing_Google_Stitch_Frontend.txt",
+        "charCount": 29845,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_16_16_Email_Marketing_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_16_16_Email_Marketing_Google_AI_Studio_Backend.txt",
+        "charCount": 29792,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_16_16_Email_Marketing_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Implement consent-aware email signup and Shopify marketing integrations.",
+      "scope": [
+        "inline newsletter and modal signup",
+        "form validation, duplicate, success and error states",
+        "marketing consent and clear explanation",
+        "Shopify Forms/Email or approved provider integration",
+        "abandoned checkout via Shopify-supported configuration",
+        "campaign landing integration",
+        "merchant content and placement controls",
+        "frequency and display settings where provider supports them",
+        "privacy and anti-spam requirements",
+        "no fake discount promise or silent subscription"
+      ]
+    },
+    {
+      "id": 17,
+      "code": "17",
+      "name": "Loyalty, referral, affiliate and membership",
+      "phase": "PHASE 4 \u2014 CONTENT AND MARKETING",
+      "executionOrder": 19,
+      "frontend": {
+        "filename": "ZM_17_17_Loyalty_Referral_Affiliate_Google_Stitch_Frontend.txt",
+        "charCount": 29764,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_17_17_Loyalty_Referral_Affiliate_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_17_17_Loyalty_Referral_Affiliate_Google_AI_Studio_Backend.txt",
+        "charCount": 29892,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_17_17_Loyalty_Referral_Affiliate_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Plan optional reward, referral, affiliate and membership experiences powered by a chosen provider.",
+      "scope": [
+        "loyalty dashboard and points balance",
+        "earning and redemption explanation",
+        "rewards catalog and transaction history",
+        "referral dashboard and referral link",
+        "affiliate portal and commission status",
+        "membership tier and benefits",
+        "provider app blocks or secure integration",
+        "terms, eligibility and empty states",
+        "authoritative balances remain with provider",
+        "no invented points, rates or payout promises"
+      ]
+    },
+    {
+      "id": 18,
+      "code": "18",
+      "name": "Inventory, availability and shipping presentation",
+      "phase": "PHASE 5 \u2014 OPERATIONS AND INTERNATIONALIZATION",
+      "executionOrder": 20,
+      "frontend": {
+        "filename": "ZM_18_18_Inventory_Shipping_Google_Stitch_Frontend.txt",
+        "charCount": 29912,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_18_18_Inventory_Shipping_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_18_18_Inventory_Shipping_Google_AI_Studio_Backend.txt",
+        "charCount": 29844,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_18_18_Inventory_Shipping_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Display product availability, fulfillment information and shipping guidance from trusted Shopify/app data.",
+      "scope": [
+        "variant availability and sold-out state",
+        "inventory locations and pickup only when enabled",
+        "shipping method and delivery information",
+        "back-in-stock alert provider integration",
+        "market-specific availability and shipping content",
+        "no fake stock counters or countdowns",
+        "inventory privacy and disclosure settings",
+        "shipping threshold and estimate source of truth",
+        "multiple location and fulfillment edge cases",
+        "merchant setup and testing"
+      ]
+    },
+    {
+      "id": 19,
+      "code": "19",
+      "name": "Markets, language and currency",
+      "phase": "PHASE 5 \u2014 OPERATIONS AND INTERNATIONALIZATION",
+      "executionOrder": 21,
+      "frontend": {
+        "filename": "ZM_19_19_Markets_Localization_Google_Stitch_Frontend.txt",
+        "charCount": 29950,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_19_19_Markets_Localization_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_19_19_Markets_Localization_Google_AI_Studio_Backend.txt",
+        "charCount": 29913,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_19_19_Markets_Localization_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Support Shopify Markets, localization, translations and regional storefront variations.",
+      "scope": [
+        "country/region selector and language selector",
+        "Shopify localization routes",
+        "Shopify money filters and market pricing",
+        "translated theme locale strings",
+        "text expansion and RTL readiness",
+        "regional content and market visibility",
+        "localized product availability",
+        "market-specific legal/shipping content from merchant",
+        "no competing frontend currency conversion",
+        "multi-market QA"
+      ]
+    },
+    {
+      "id": 20,
+      "code": "20",
+      "name": "Mobile responsiveness and touch UX",
+      "phase": "PHASE 6 \u2014 RESPONSIVENESS AND QUALITY",
+      "executionOrder": 22,
+      "frontend": {
+        "filename": "ZM_20_20_Mobile_Responsive_Google_Stitch_Frontend.txt",
+        "charCount": 29858,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_20_20_Mobile_Responsive_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_20_20_Mobile_Responsive_Google_AI_Studio_Backend.txt",
+        "charCount": 29710,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_20_20_Mobile_Responsive_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Audit and implement responsive layouts across every storefront template and component.",
+      "scope": [
+        "small phone 320-375px",
+        "standard phone 390-430px and large phone up to 600px",
+        "tablet portrait/landscape",
+        "laptop, desktop and wide desktop",
+        "navigation drawer, search and cart mobile states",
+        "filter/sort drawer and product grid changes",
+        "gallery, variant controls and sticky add-to-cart",
+        "safe-area, keyboard, modal and sticky overlap behavior",
+        "touch targets, readable type and no horizontal overflow",
+        "device-specific regression matrix"
+      ]
+    },
+    {
+      "id": 21,
+      "code": "21",
+      "name": "Accessibility, performance and Core Web Vitals",
+      "phase": "PHASE 6 \u2014 RESPONSIVENESS AND QUALITY",
+      "executionOrder": 23,
+      "frontend": {
+        "filename": "ZM_21_21_Accessibility_Performance_Google_Stitch_Frontend.txt",
+        "charCount": 29910,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_21_21_Accessibility_Performance_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_21_21_Accessibility_Performance_Google_AI_Studio_Backend.txt",
+        "charCount": 29879,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_21_21_Accessibility_Performance_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Audit and improve semantic structure, keyboard access, motion, imagery, scripts and loading performance.",
+      "scope": [
+        "semantic HTML and heading order",
+        "keyboard navigation and visible focus",
+        "labels, validation and screen-reader announcements",
+        "contrast, zoom and reduced motion",
+        "responsive image sizing and loading priorities",
+        "font loading and layout stability",
+        "minimal JavaScript and dependency review",
+        "modal/drawer focus management",
+        "Lighthouse and manual test guidance",
+        "evidence-based findings and fixes"
+      ]
+    },
+    {
+      "id": 22,
+      "code": "22",
+      "name": "SEO and structured data",
+      "phase": "PHASE 6 \u2014 RESPONSIVENESS AND QUALITY",
+      "executionOrder": 24,
+      "frontend": {
+        "filename": "ZM_22_22_SEO_Structured_Data_Google_Stitch_Frontend.txt",
+        "charCount": 29725,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_22_22_SEO_Structured_Data_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_22_22_SEO_Structured_Data_Google_AI_Studio_Backend.txt",
+        "charCount": 29932,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_22_22_SEO_Structured_Data_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Implement accurate technical and on-page SEO across Shopify templates.",
+      "scope": [
+        "titles and descriptions for products, collections and pages",
+        "canonical handling and pagination considerations",
+        "one appropriate H1 and semantic hierarchy",
+        "breadcrumbs and internal links",
+        "product, organization and breadcrumb structured data where accurate",
+        "review schema only from valid provider data",
+        "image alt text and descriptive content",
+        "search/filter indexation considerations",
+        "sitemap and robots behavior in Shopify",
+        "structured data validation and no duplicate schema"
+      ]
+    },
+    {
+      "id": 23,
+      "code": "23",
+      "name": "Theme editor and merchant customization",
+      "phase": "PHASE 7 \u2014 THEME CONFIGURATION AND DATA ARCHITECTURE",
+      "executionOrder": 25,
+      "frontend": {
+        "filename": "ZM_23_23_Theme_Editor_Control_Google_Stitch_Frontend.txt",
+        "charCount": 29780,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_23_23_Theme_Editor_Control_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_23_23_Theme_Editor_Control_Google_AI_Studio_Backend.txt",
+        "charCount": 29937,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_23_23_Theme_Editor_Control_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Make sections and theme settings highly configurable without overwhelming the merchant.",
+      "scope": [
+        "add/remove/reorder/duplicate sections and blocks",
+        "content, imagery, links and CTA settings",
+        "layout, alignment, columns and width controls",
+        "color schemes and global tokens",
+        "typography, spacing, border and radius controls",
+        "desktop/mobile assets and visibility",
+        "product/collection source selectors",
+        "sensible defaults, ranges, presets and limits",
+        "settings ownership map: theme/admin/metafield/app",
+        "validation and editor usability"
+      ]
+    },
+    {
+      "id": 24,
+      "code": "24",
+      "name": "Theme settings, metafields and metaobjects",
+      "phase": "PHASE 7 \u2014 THEME CONFIGURATION AND DATA ARCHITECTURE",
+      "executionOrder": 26,
+      "frontend": {
+        "filename": "ZM_24_24_Content_Data_Model_Google_Stitch_Frontend.txt",
+        "charCount": 29920,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_24_24_Content_Data_Model_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_24_24_Content_Data_Model_Google_AI_Studio_Backend.txt",
+        "charCount": 29861,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_24_24_Content_Data_Model_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Define maintainable Shopify content structures and global settings.",
+      "scope": [
+        "settings_schema organization and naming",
+        "global brand and design settings",
+        "product metafields for structured attributes",
+        "metaobjects for reusable brand/editorial/store content",
+        "dynamic source connections",
+        "field types, validation and definitions",
+        "avoid redundant content and static duplication",
+        "data dictionary and migration guidance",
+        "theme editor defaults and safe fallbacks",
+        "clear boundary between theme settings and Shopify catalog data"
+      ]
+    },
+    {
+      "id": 25,
+      "code": "25",
+      "name": "Analytics, pixels, consent and privacy",
+      "phase": "PHASE 7 \u2014 THEME CONFIGURATION AND DATA ARCHITECTURE",
+      "executionOrder": 27,
+      "frontend": {
+        "filename": "ZM_25_25_Analytics_Consent_Google_Stitch_Frontend.txt",
+        "charCount": 29830,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_25_25_Analytics_Consent_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_25_25_Analytics_Consent_Google_AI_Studio_Backend.txt",
+        "charCount": 29815,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_25_25_Analytics_Consent_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Implement consent-aware analytics integration and privacy-respecting tracking.",
+      "scope": [
+        "Shopify customer privacy and consent mechanisms",
+        "analytics and ad pixels via supported integrations",
+        "event taxonomy and duplicate-fire prevention",
+        "merchant-supplied IDs only",
+        "region-specific consent review",
+        "privacy-safe data minimization",
+        "consent preference UI",
+        "no hidden tracking bypass",
+        "test mode and validation",
+        "document provider settings and legal review"
+      ]
+    },
+    {
+      "id": 26,
+      "code": "26",
+      "name": "Security, roles, apps and integrations",
+      "phase": "PHASE 7 \u2014 THEME CONFIGURATION AND DATA ARCHITECTURE",
+      "executionOrder": 28,
+      "frontend": {
+        "filename": "ZM_26_26_Security_Integrations_Google_Stitch_Frontend.txt",
+        "charCount": 29899,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_26_26_Security_Integrations_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_26_26_Security_Integrations_Google_AI_Studio_Backend.txt",
+        "charCount": 29884,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_26_26_Security_Integrations_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Define secure Shopify integration boundaries and app architecture.",
+      "scope": [
+        "Shopify staff roles/permissions remain in Shopify admin",
+        "theme code has no privileged secrets",
+        "least-privilege app scopes",
+        "secure server-side operations for privileged APIs",
+        "app blocks, app embeds and app proxies where suitable",
+        "webhook and external integration architecture",
+        "customer data privacy and access controls",
+        "dependency and plan capability matrix",
+        "security review and incident considerations",
+        "no fake admin controls in storefront"
+      ]
+    },
+    {
+      "id": 27,
+      "code": "27",
+      "name": "QA, testing and handoff",
+      "phase": "PHASE 8 \u2014 QA AND FINAL RELEASE",
+      "executionOrder": 29,
+      "frontend": {
+        "filename": "ZM_27_27_QA_Testing_Handoff_Google_Stitch_Frontend.txt",
+        "charCount": 29923,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_27_27_QA_Testing_Handoff_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_27_27_QA_Testing_Handoff_Google_AI_Studio_Backend.txt",
+        "charCount": 29850,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_27_27_QA_Testing_Handoff_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Create comprehensive visual, functional, responsive, accessibility and Shopify theme validation.",
+      "scope": [
+        "theme check and Liquid/schema validation",
+        "template and section coverage",
+        "product/variant/cart edge cases",
+        "search, filters and pagination",
+        "customer account links and forms",
+        "mobile and tablet viewport matrix",
+        "keyboard and screen-reader checks",
+        "SEO/schema and performance validation",
+        "app dependency and configuration audit",
+        "test evidence, issue log and rollback plan"
+      ]
+    },
+    {
+      "id": 28,
+      "code": "28",
+      "name": "Project implementation planner",
+      "phase": "PHASE 8 \u2014 QA AND FINAL RELEASE",
+      "executionOrder": 30,
+      "frontend": {
+        "filename": "ZM_28_28_Implementation_Planner_Google_Stitch_Frontend.txt",
+        "charCount": 29774,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_28_28_Implementation_Planner_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_28_28_Implementation_Planner_Google_AI_Studio_Backend.txt",
+        "charCount": 29924,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_28_28_Implementation_Planner_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Produce a phased technical/design backlog, dependency map and acceptance criteria before coding.",
+      "scope": [
+        "repository and theme architecture audit",
+        "screen and component inventory",
+        "native/app/custom/plan-dependent classification",
+        "data model and merchant settings inventory",
+        "implementation phases and dependency graph",
+        "acceptance criteria per feature",
+        "risk and regression analysis",
+        "design handoff and asset requirements",
+        "merchant decisions and missing inputs",
+        "phase approval gates"
+      ]
+    },
+    {
+      "id": 29,
+      "code": "29",
+      "name": "All-category product catalog architecture",
+      "phase": "PHASE 8 \u2014 QA AND FINAL RELEASE",
+      "executionOrder": 31,
+      "frontend": {
+        "filename": "ZM_29_29_Catalog_All_Categories_Google_Stitch_Frontend.txt",
+        "charCount": 29892,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_29_29_Catalog_All_Categories_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_29_29_Catalog_All_Categories_Google_AI_Studio_Backend.txt",
+        "charCount": 29836,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_29_29_Catalog_All_Categories_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Create a category-agnostic taxonomy, attribute and merchandising approach for broad retail.",
+      "scope": [
+        "merchant-managed categories and subcategories",
+        "product type and Shopify product category usage",
+        "collection organization and navigation",
+        "attribute/metafield patterns by product type",
+        "dynamic filters based on available attributes",
+        "product detail specification groups",
+        "no forced fashion-only or electronics-only fields",
+        "bulk import and catalog hygiene",
+        "demo catalog examples across varied categories",
+        "future expansion without code changes"
+      ]
+    },
+    {
+      "id": 31,
+      "code": "31",
+      "name": "Launch readiness and production release",
+      "phase": "PHASE 8 \u2014 QA AND FINAL RELEASE",
+      "executionOrder": 32,
+      "frontend": {
+        "filename": "ZM_31_31_Launch_Release_Google_Stitch_Frontend.txt",
+        "charCount": 29778,
+        "targetRangePass": true,
+        "path": "/pack/frontend/ZM_31_31_Launch_Release_Google_Stitch_Frontend.txt"
+      },
+      "backend": {
+        "filename": "ZM_31_31_Launch_Release_Google_AI_Studio_Backend.txt",
+        "charCount": 29935,
+        "targetRangePass": true,
+        "path": "/pack/backend/ZM_31_31_Launch_Release_Google_AI_Studio_Backend.txt"
+      },
+      "purpose": "Prepare a controlled Shopify production launch with code and merchant readiness checks.",
+      "scope": [
+        "duplicate/backup theme and staging plan",
+        "theme code and schema validation",
+        "catalog, menus and policy content readiness",
+        "markets, shipping, tax and payment configuration checks",
+        "checkout and customer account validation",
+        "apps, analytics, consent and pixels",
+        "SEO, redirects and domain checks",
+        "mobile and accessibility smoke tests",
+        "publish approval and rollback procedure",
+        "distinguish code readiness from merchant configuration"
+      ]
+    }
+  ],
+  "demoCatalog": {
+    "headers": [
+      "Handle",
+      "Title",
+      "Body (HTML)",
+      "Vendor",
+      "Product Category",
+      "Type",
+      "Tags",
+      "Published",
+      "Option1 Name",
+      "Option1 Value",
+      "Variant SKU",
+      "Variant Price",
+      "Variant Inventory Tracker",
+      "Variant Inventory Qty",
+      "Variant Inventory Policy",
+      "Variant Fulfillment Service",
+      "Variant Requires Shipping",
+      "Variant Taxable",
+      "Status"
+    ],
+    "products": [
+      {
+        "Handle": "sample-wireless-headphones",
+        "Title": "DEMO \u2014 Wireless Over-Ear Headphones",
+        "Body (HTML)": "<p>Sample demo listing. Replace all copy, specifications, images and pricing before publishing.</p>",
+        "Vendor": "Zuplex Mart Demo",
+        "Product Category": "Electronics > Audio",
+        "Type": "Audio",
+        "Tags": "demo,sample,electronics,audio",
+        "Published": "FALSE",
+        "Option1 Name": "Color",
+        "Option1 Value": "Black",
+        "Variant SKU": "ZM-DEMO-AUD-001",
+        "Variant Price": "79.00",
+        "Variant Inventory Tracker": "",
+        "Variant Inventory Qty": "0",
+        "Variant Inventory Policy": "deny",
+        "Variant Fulfillment Service": "manual",
+        "Variant Requires Shipping": "TRUE",
+        "Variant Taxable": "TRUE",
+        "Status": "draft"
+      },
+      {
+        "Handle": "sample-cotton-tshirt",
+        "Title": "DEMO \u2014 Everyday Cotton T-Shirt",
+        "Body (HTML)": "<p>Sample demo listing. Replace all copy, size information, images and pricing before publishing.</p>",
+        "Vendor": "Zuplex Mart Demo",
+        "Product Category": "Apparel & Accessories > Clothing",
+        "Type": "Clothing",
+        "Tags": "demo,sample,fashion,apparel",
+        "Published": "FALSE",
+        "Option1 Name": "Size",
+        "Option1 Value": "M",
+        "Variant SKU": "ZM-DEMO-APP-001",
+        "Variant Price": "19.00",
+        "Variant Inventory Tracker": "",
+        "Variant Inventory Qty": "0",
+        "Variant Inventory Policy": "deny",
+        "Variant Fulfillment Service": "manual",
+        "Variant Requires Shipping": "TRUE",
+        "Variant Taxable": "TRUE",
+        "Status": "draft"
+      },
+      {
+        "Handle": "sample-table-lamp",
+        "Title": "DEMO \u2014 Minimal Table Lamp",
+        "Body (HTML)": "<p>Sample demo listing. Replace all copy, dimensions, images and pricing before publishing.</p>",
+        "Vendor": "Zuplex Mart Demo",
+        "Product Category": "Home & Garden > Lighting",
+        "Type": "Home Lighting",
+        "Tags": "demo,sample,home,lighting",
+        "Published": "FALSE",
+        "Option1 Name": "Color",
+        "Option1 Value": "Warm White",
+        "Variant SKU": "ZM-DEMO-HOM-001",
+        "Variant Price": "39.00",
+        "Variant Inventory Tracker": "",
+        "Variant Inventory Qty": "0",
+        "Variant Inventory Policy": "deny",
+        "Variant Fulfillment Service": "manual",
+        "Variant Requires Shipping": "TRUE",
+        "Variant Taxable": "TRUE",
+        "Status": "draft"
+      },
+      {
+        "Handle": "sample-skincare-set",
+        "Title": "DEMO \u2014 Daily Skincare Set",
+        "Body (HTML)": "<p>Sample demo listing. Replace all copy, ingredients, compliance details, images and pricing before publishing.</p>",
+        "Vendor": "Zuplex Mart Demo",
+        "Product Category": "Health & Beauty > Personal Care",
+        "Type": "Beauty Set",
+        "Tags": "demo,sample,beauty,personal-care",
+        "Published": "FALSE",
+        "Option1 Name": "Set",
+        "Option1 Value": "Starter",
+        "Variant SKU": "ZM-DEMO-BEA-001",
+        "Variant Price": "29.00",
+        "Variant Inventory Tracker": "",
+        "Variant Inventory Qty": "0",
+        "Variant Inventory Policy": "deny",
+        "Variant Fulfillment Service": "manual",
+        "Variant Requires Shipping": "TRUE",
+        "Variant Taxable": "TRUE",
+        "Status": "draft"
+      },
+      {
+        "Handle": "sample-yoga-mat",
+        "Title": "DEMO \u2014 Fitness Exercise Mat",
+        "Body (HTML)": "<p>Sample demo listing. Replace all copy, dimensions, material details, images and pricing before publishing.</p>",
+        "Vendor": "Zuplex Mart Demo",
+        "Product Category": "Sporting Goods > Exercise & Fitness",
+        "Type": "Fitness Equipment",
+        "Tags": "demo,sample,sports,fitness",
+        "Published": "FALSE",
+        "Option1 Name": "Color",
+        "Option1 Value": "Charcoal",
+        "Variant SKU": "ZM-DEMO-SPT-001",
+        "Variant Price": "25.00",
+        "Variant Inventory Tracker": "",
+        "Variant Inventory Qty": "0",
+        "Variant Inventory Policy": "deny",
+        "Variant Fulfillment Service": "manual",
+        "Variant Requires Shipping": "TRUE",
+        "Variant Taxable": "TRUE",
+        "Status": "draft"
+      },
+      {
+        "Handle": "sample-desk-organizer",
+        "Title": "DEMO \u2014 Desktop Organizer",
+        "Body (HTML)": "<p>Sample demo listing. Replace all copy, dimensions, material details, images and pricing before publishing.</p>",
+        "Vendor": "Zuplex Mart Demo",
+        "Product Category": "Office Supplies > Office Organization",
+        "Type": "Office Accessory",
+        "Tags": "demo,sample,office,organization",
+        "Published": "FALSE",
+        "Option1 Name": "Style",
+        "Option1 Value": "Standard",
+        "Variant SKU": "ZM-DEMO-OFF-001",
+        "Variant Price": "15.00",
+        "Variant Inventory Tracker": "",
+        "Variant Inventory Qty": "0",
+        "Variant Inventory Policy": "deny",
+        "Variant Fulfillment Service": "manual",
+        "Variant Requires Shipping": "TRUE",
+        "Variant Taxable": "TRUE",
+        "Status": "draft"
+      },
+      {
+        "Handle": "sample-travel-backpack",
+        "Title": "DEMO \u2014 Everyday Travel Backpack",
+        "Body (HTML)": "<p>Sample demo listing. Replace all copy, capacity, materials, images and pricing before publishing.</p>",
+        "Vendor": "Zuplex Mart Demo",
+        "Product Category": "Luggage & Bags > Backpacks",
+        "Type": "Backpack",
+        "Tags": "demo,sample,bags,travel",
+        "Published": "FALSE",
+        "Option1 Name": "Color",
+        "Option1 Value": "Navy",
+        "Variant SKU": "ZM-DEMO-BAG-001",
+        "Variant Price": "49.00",
+        "Variant Inventory Tracker": "",
+        "Variant Inventory Qty": "0",
+        "Variant Inventory Policy": "deny",
+        "Variant Fulfillment Service": "manual",
+        "Variant Requires Shipping": "TRUE",
+        "Variant Taxable": "TRUE",
+        "Status": "draft"
+      },
+      {
+        "Handle": "sample-kitchen-storage",
+        "Title": "DEMO \u2014 Kitchen Storage Container Set",
+        "Body (HTML)": "<p>Sample demo listing. Replace all copy, capacity, food-contact details, images and pricing before publishing.</p>",
+        "Vendor": "Zuplex Mart Demo",
+        "Product Category": "Home & Garden > Kitchen & Dining",
+        "Type": "Kitchen Storage",
+        "Tags": "demo,sample,kitchen,home",
+        "Published": "FALSE",
+        "Option1 Name": "Pack",
+        "Option1 Value": "Set of 3",
+        "Variant SKU": "ZM-DEMO-KIT-001",
+        "Variant Price": "22.00",
+        "Variant Inventory Tracker": "",
+        "Variant Inventory Qty": "0",
+        "Variant Inventory Policy": "deny",
+        "Variant Fulfillment Service": "manual",
+        "Variant Requires Shipping": "TRUE",
+        "Variant Taxable": "TRUE",
+        "Status": "draft"
+      }
+    ],
+    "themeContentReference": {
+      "project": "Zuplex Mart",
+      "domain": "https://ZuplexMart.shop",
+      "contact_email": "Canadiannasirali@gmail.com",
+      "demo_mode": {
+        "label": "DEMO CONTENT \u2014 replace before launch",
+        "enabled_by_default": false,
+        "note": "Planning reference only. Implement as valid Shopify section/theme settings in the actual theme. Does not create products or collections."
+      },
+      "homepage_demo_sections": [
+        {
+          "type": "hero",
+          "heading": "Discover something worth bringing home",
+          "subheading": "Demo copy \u2014 replace with approved brand messaging.",
+          "cta_label": "Explore the collection",
+          "source": "merchant-configured Shopify collection or page"
+        },
+        {
+          "type": "featured_categories",
+          "heading": "Explore categories",
+          "source": "merchant-selected Shopify collections or navigation menu"
+        },
+        {
+          "type": "featured_collection",
+          "heading": "Featured picks",
+          "source": "merchant-selected Shopify collection"
+        },
+        {
+          "type": "editorial_banner",
+          "heading": "Make room for better everyday finds",
+          "subheading": "Demo editorial copy \u2014 replace before launch."
+        },
+        {
+          "type": "newsletter",
+          "heading": "Get updates from Zuplex Mart",
+          "source": "Shopify Forms or approved email provider"
+        }
+      ],
+      "merchant_controls": [
+        "Enable/disable each section",
+        "Reorder sections in theme editor",
+        "Edit demo text and links",
+        "Select real Shopify collections/products",
+        "Replace desktop and mobile images",
+        "Set focal point and image ratio",
+        "Set layout, columns, alignment, color scheme and spacing"
+      ]
+    },
+    "importReadme": "ZUPLEX MART \u2014 DEMO CONTENT AND CATALOG IMPORT GUIDE\n\nTHEME-IMPORTABLE DEMO CONTENT\nA Shopify theme can include section presets, default section settings, editable sample headings, copy, banner blocks and layout presets. These can be selected/added through the Shopify theme editor. A developer can also provide a clearly labelled demo mode, with sample content that is editable and removable.\n\nIMPORTANT LIMITATION\nA theme ZIP cannot create real Shopify products, variants, inventory, orders, customers, collections or payment methods merely through theme settings. Actual catalog records must be created in Shopify Admin, imported with Shopify's product CSV workflow, or created through an authorized Shopify app/API workflow. Do not confuse demo theme content with actual catalog records.\n\nSAFE DEMO WORKFLOW\n1. Use a Shopify development store or duplicate/test store.\n2. Review ZuplexMart_Demo_Products_Import.csv.\n3. Import through Shopify Admin > Products > Import.\n4. The sample listings are drafts and Published=FALSE. Keep them unpublished until reviewed.\n5. Review all sample prices, product types, categories, options and descriptions. They are illustrative, not real offers or claims.\n6. Create Shopify collections using the demo tags: electronics, apparel, home, beauty, sports, office, bags and kitchen.\n7. Create a Shopify navigation menu and assign it in the theme editor.\n8. Add the theme's demo section presets and select real Shopify collections/products in their dynamic source pickers.\n9. Replace all sample text and use licensed images. No image URLs are included because no approved image assets were supplied.\n10. Before launch, unpublish/delete sample listings, remove sample collections/menu entries, disable demo mode and replace every placeholder.\n\nREQUIRED THEME DEMO EXPERIENCE\nThe AI Studio implementation prompt should create:\n- A clearly labelled \u201cDemo content / preview mode\u201d setting.\n- Reusable homepage section presets and editable blocks.\n- Sample banner/editorial copy that is clearly identified as demo.\n- Product/collection pickers connected to actual Shopify data.\n- A theme editor reminder that sample section content does not create catalog records.\n- A cleanup checklist.\n"
+  },
+  "startGuide": "ZUPLEX MART \u2014 EXPANDED SHOPIFY PROMPT LIBRARY\n\n64 standalone prompts: 32 Google Stitch frontend prompts + 32 Google AI Studio Shopify implementation prompts.\n\nBrand: Zuplex Mart\nDomain: https://ZuplexMart.shop\nContact: Canadiannasirali@gmail.com\nPlatform: Shopify Online Store 2.0\nStore type: premium general-category e-commerce.\n\nHOW TO USE\n1. Begin with ZM_00_Brand_Design_System in Google Stitch.\n2. Approve the visual design system.\n3. Work through the Stitch prompts in module order.\n4. Export approved screens, design tokens, annotations and assets.\n5. Provide the matching Google AI Studio prompt, actual Shopify theme repository and approved Stitch references.\n6. Implement one module at a time. Inspect repository before edits.\n7. Preview in an unpublished/duplicate theme.\n8. Import demo products separately using the CSV and demo guide.\n9. Run QA and launch prompts before production publication.\n\nPROMPT LENGTH\nEvery individual prompt is intended to contain 20,000\u201330,000 characters. Exact counts and filenames are in PROMPT_MANIFEST.csv.\n\nFOLDERS\n01_Google_Stitch_Frontend \u2014 32 frontend design prompts.\n02_Google_AI_Studio_Backend \u2014 32 Shopify implementation prompts.\n03_Demo_Store_Data \u2014 sample product CSV, demo settings reference and import guide.\n04_Project_Guides \u2014 README and prompt manifest.\n\nSHOPIFY LIMITATIONS\n- Theme settings can configure section content, presets, layout and styling.\n- Theme settings cannot create actual products, collections, inventory, customers or orders.\n- Product records must be imported/created in Shopify Admin or through authorized Shopify APIs/apps.\n- Checkout and payment processing remain Shopify-managed.\n- New and legacy customer accounts have different extension models.\n- Checkout customization depends on plan and checkout extensibility.\n- Wishlist, reviews, loyalty, returns, subscriptions, affiliate and advanced tracking may require apps/custom integrations.\n- Staff roles and permissions are managed in Shopify Admin, not the public theme.\n- Never place private Admin API credentials in theme code.\n\nPREMIUM DESIGN STANDARD\nAvoid generic AI template styling. Use coherent art direction, strong typography, disciplined whitespace, realistic product imagery, varied content rhythm, purposeful subtle motion and excellent mobile composition.\n\nPRODUCTION SAFETY\nDo not publish a theme or modify live products/payments/settings without explicit approval. Use a duplicate theme or development store. Keep rollback instructions.\n"
+}

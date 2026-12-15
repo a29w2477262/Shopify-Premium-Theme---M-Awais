@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "eyebrow": "Zuplex Mart",
+        "heading": "Discover something worth bringing home",
+        "subheading": "Curated everyday essentials across home, technology, apparel, beauty, office, and travel.",
+        "cta_label": "Explore the collection",
+        "cta_link": "/collections/all",
+        "secondary_label": "Browse all categories",
+        "secondary_link": "/collections"
+      }
+    },
+    "categories": {
+      "type": "featured-categories",
+      "settings": {
+        "eyebrow": "Departments",
+        "heading": "Explore categories"
+      }
+    },
+    "featured-products": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Catalog",
+        "heading": "Featured picks",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns": 4,
+        "show_view_all": true,
+        "view_all_label": "Shop all products"
+      }
+    },
+    "editorial": {
+      "type": "editorial-banner",
+      "settings": {
+        "eyebrow": "Editorial",
+        "heading": "Make room for better everyday finds",
+        "body": "Organize your home, workspace, and wardrobe with versatile pieces configured by your team in Shopify Admin.",
+        "cta_label": "View all categories",
+        "cta_link": "/collections"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Updates",
+        "heading": "Get updates from Zuplex Mart",
+        "subheading": "Receive new product announcements and editorial guides. Unsubscribe anytime."
+      }
+    }
+  },
+  "order": ["hero", "categories", "featured-products", "editorial", "newsletter"]
+}

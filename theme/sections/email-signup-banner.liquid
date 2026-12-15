@@ -1,0 +1,39 @@
+<section class="zm-section">
+  <div class="zm-container" style="max-width:580px;">
+    <div class="zm-card" style="padding:clamp(24px,4vw,44px);text-align:center;">
+      <p class="zm-eyebrow">{{ shop.name | default: 'Zuplex Mart' }}</p>
+      <h1 class="zm-h2" style="margin-bottom:10px;">{{ section.settings.heading | escape }}</h1>
+      <p class="zm-muted" style="margin:0 0 24px;">{{ section.settings.subheading | escape }}</p>
+
+      {%- if shop.password_message != blank -%}
+        <p class="zm-muted" style="margin:0 0 20px;">{{ shop.password_message }}</p>
+      {%- endif -%}
+
+      {% form 'customer', id: 'zm-password-signup' %}
+        <input type="hidden" name="contact[tags]" value="prospect, password page">
+        {%- if form.posted_successfully? -%}
+          <p class="zm-badge" style="border-color:var(--zm-success);color:var(--zm-success);padding:8px 14px;">
+            {{ 'general.password_page.signup_form_success' | t }}
+          </p>
+        {%- else -%}
+          {{ form.errors | default_errors }}
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+            <label for="PasswordEmail" class="zm-sr-only">{{ 'general.password_page.signup_form_email_label' | t }}</label>
+            <input id="PasswordEmail" type="email" name="contact[email]" class="zm-input" placeholder="{{ 'sections.footer.newsletter_placeholder' | t }}" required style="flex:1;min-width:220px;">
+            <button type="submit" class="zm-btn zm-btn--primary">{{ 'general.password_page.signup_form_submit' | t }}</button>
+          </div>
+        {%- endif -%}
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Email signup banner",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Opening soon" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Be the first to know when Zuplex Mart launches." }
+  ]
+}
+{% endschema %}

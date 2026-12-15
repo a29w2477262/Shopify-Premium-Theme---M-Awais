@@ -1,0 +1,374 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Zuplex Mart OS 2.0",
+    "theme_version": "1.0.0",
+    "theme_author": "Zuplex Mart",
+    "theme_documentation_url": "https://zuplexmart.shop",
+    "theme_support_email": "Canadiannasirali@gmail.com"
+  },
+  {
+    "name": "t:settings_schema.brand_identity.name",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "t:settings_schema.brand_identity.settings.logo.label"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_inverse",
+        "label": "t:settings_schema.brand_identity.settings.logo_inverse.label"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 80,
+        "max": 240,
+        "step": 4,
+        "unit": "px",
+        "label": "t:settings_schema.brand_identity.settings.logo_width.label",
+        "default": 136
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "t:settings_schema.brand_identity.settings.favicon.label"
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "t:settings_schema.brand_identity.settings.contact_email.label",
+        "default": "Canadiannasirali@gmail.com"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "t:settings_schema.brand_identity.settings.whatsapp_number.label",
+        "info": "t:settings_schema.brand_identity.settings.whatsapp_number.info"
+      },
+      {
+        "type": "text",
+        "id": "support_hours",
+        "label": "t:settings_schema.brand_identity.settings.support_hours.label",
+        "info": "t:settings_schema.brand_identity.settings.support_hours.info"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.colors.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.colors.headers.surfaces"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "t:settings_schema.colors.settings.color_background.label",
+        "default": "#FAFAF8"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "t:settings_schema.colors.settings.color_surface.label",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_subtle",
+        "label": "t:settings_schema.colors.settings.color_surface_subtle.label",
+        "default": "#F2F0EC"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.colors.headers.text_and_borders"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "t:settings_schema.colors.settings.color_ink.label",
+        "default": "#141413"
+      },
+      {
+        "type": "color",
+        "id": "color_ink_muted",
+        "label": "t:settings_schema.colors.settings.color_ink_muted.label",
+        "default": "#575652"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "t:settings_schema.colors.settings.color_border.label",
+        "default": "#E2DFD9"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.colors.headers.accents_and_semantic"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "t:settings_schema.colors.settings.color_accent.label",
+        "default": "#1A3A32"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_ink",
+        "label": "t:settings_schema.colors.settings.color_accent_ink.label",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "t:settings_schema.colors.settings.color_sale.label",
+        "default": "#9E2A2B"
+      },
+      {
+        "type": "color",
+        "id": "color_success",
+        "label": "t:settings_schema.colors.settings.color_success.label",
+        "default": "#1E6B45"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.typography.name",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "default": "newsreader_n5",
+        "label": "t:settings_schema.typography.settings.type_header_font.label"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "min": 90,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.typography.settings.heading_scale.label",
+        "default": 100
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "default": "plus_jakarta_sans_n4",
+        "label": "t:settings_schema.typography.settings.type_body_font.label"
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "min": 90,
+        "max": 120,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.typography.settings.body_scale.label",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.layout.name",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1120,
+        "max": 1600,
+        "step": 40,
+        "unit": "px",
+        "label": "t:settings_schema.layout.settings.page_width.label",
+        "default": 1400
+      },
+      {
+        "type": "range",
+        "id": "grid_gap",
+        "min": 12,
+        "max": 32,
+        "step": 4,
+        "unit": "px",
+        "label": "t:settings_schema.layout.settings.grid_gap.label",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "border_radius",
+        "min": 0,
+        "max": 12,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.layout.settings.border_radius.label",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "min": 32,
+        "max": 96,
+        "step": 8,
+        "unit": "px",
+        "label": "t:settings_schema.layout.settings.section_spacing.label",
+        "default": 64
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.product_cards.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "t:settings_schema.product_cards.settings.card_image_ratio.label",
+        "options": [
+          { "value": "adapt", "label": "Adapt to image" },
+          { "value": "portrait", "label": "Portrait (4:5)" },
+          { "value": "square", "label": "Square (1:1)" }
+        ],
+        "default": "portrait"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "t:settings_schema.product_cards.settings.card_show_vendor.label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_secondary_image",
+        "label": "t:settings_schema.product_cards.settings.card_show_secondary_image.label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_enable_quick_add",
+        "label": "t:settings_schema.product_cards.settings.card_enable_quick_add.label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_enable_quick_view",
+        "label": "t:settings_schema.product_cards.settings.card_enable_quick_view.label",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.cart.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "t:settings_schema.cart.settings.cart_type.label",
+        "options": [
+          { "value": "drawer", "label": "Drawer" },
+          { "value": "page", "label": "Page" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_enable_note",
+        "label": "t:settings_schema.cart.settings.cart_enable_note.label",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "t:settings_schema.cart.settings.free_shipping_threshold.label",
+        "info": "t:settings_schema.cart.settings.free_shipping_threshold.info",
+        "default": 0
+      },
+      {
+        "type": "collection",
+        "id": "cart_recommendations_collection",
+        "label": "t:settings_schema.cart.settings.cart_recommendations_collection.label"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.search_and_discovery.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "predictive_search_enabled",
+        "label": "t:settings_schema.search_and_discovery.settings.predictive_search_enabled.label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_wishlist",
+        "label": "t:settings_schema.search_and_discovery.settings.enable_wishlist.label",
+        "info": "t:settings_schema.search_and_discovery.settings.enable_wishlist.info",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_compare",
+        "label": "t:settings_schema.search_and_discovery.settings.enable_compare.label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_recently_viewed",
+        "label": "t:settings_schema.search_and_discovery.settings.enable_recently_viewed.label",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.privacy_and_analytics.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_consent_banner",
+        "label": "t:settings_schema.privacy_and_analytics.settings.enable_consent_banner.label",
+        "info": "t:settings_schema.privacy_and_analytics.settings.enable_consent_banner.info",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "ga4_measurement_id",
+        "label": "t:settings_schema.privacy_and_analytics.settings.ga4_measurement_id.label",
+        "info": "t:settings_schema.privacy_and_analytics.settings.ga4_measurement_id.info"
+      },
+      {
+        "type": "text",
+        "id": "meta_pixel_id",
+        "label": "t:settings_schema.privacy_and_analytics.settings.meta_pixel_id.label",
+        "info": "t:settings_schema.privacy_and_analytics.settings.meta_pixel_id.info"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.social_media.name",
+    "settings": [
+      { "type": "url", "id": "social_instagram_link", "label": "Instagram URL" },
+      { "type": "url", "id": "social_facebook_link", "label": "Facebook URL" },
+      { "type": "url", "id": "social_tiktok_link", "label": "TikTok URL" },
+      { "type": "url", "id": "social_youtube_link", "label": "YouTube URL" }
+    ]
+  },
+  {
+    "name": "t:settings_schema.demo_mode.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.demo_mode.info"
+      },
+      {
+        "type": "checkbox",
+        "id": "demo_mode_enabled",
+        "label": "t:settings_schema.demo_mode.settings.demo_mode_enabled.label",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "demo_mode_banner_label",
+        "label": "t:settings_schema.demo_mode.settings.demo_mode_banner_label.label",
+        "default": "DEMO CONTENT — replace before launch"
+      }
+    ]
+  }
+]

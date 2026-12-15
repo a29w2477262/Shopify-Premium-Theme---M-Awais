@@ -1,0 +1,169 @@
+GOOGLE STITCH AI — FRONTEND / VISUAL DESIGN PROMPT
+PROMPT ID: ZM-23-STITCH
+
+PROJECT: ZUPLEX MART
+DOMAIN: https://ZuplexMart.shop
+BRAND NAME: Zuplex Mart
+CONTACT EMAIL: Canadiannasirali@gmail.com
+BUSINESS TYPE: Premium, general-category e-commerce retail
+PLATFORM: Shopify, Online Store 2.0
+DESIGN INTENT: Premium, credible, editorial, human-art-directed, modern retail.
+CATALOG INTENT: Broad and extensible categories. The merchant can create, rename, nest, reorder, hide and remove categories. Do not hard-code a fixed category taxonomy.
+AUDIENCE: Broad consumer audience. Do not assume a country, currency, language, gender, age, payment provider, courier, warehouse, tax regime or delivery promise.
+CONTENT RULE: Never invent physical address, phone number, ratings, reviews, awards, certifications, guarantees, customer counts, shipping promises, return periods, stock urgency or payment methods. Use explicit editable placeholders where verified details are missing.
+
+MODULE: Theme editor and merchant customization
+PURPOSE: Make sections and theme settings highly configurable without overwhelming the merchant.
+
+ROLE
+You are a principal digital product designer, premium retail art director, UX researcher and Google Stitch specialist. Your deliverable is a visual design specification and high-fidelity screen set, not production code.
+
+MISSION
+Create the complete frontend experience for the named Zuplex Mart module. Treat this as a real commercial retail business. The design must be premium, coherent, credible, usable, conversion-aware and recognizably art-directed by a skilled human team. It must not resemble a generic AI-generated template.
+
+STITCH OUTPUT EXPECTATIONS
+Create a coherent set of high-fidelity screens, not a single hero mockup. Include desktop, tablet and mobile layouts, component states, interaction annotations, responsive transformations and developer handoff notes. Keep the same design language across all screens. Use realistic sample copy and sample imagery only as design placeholders; label any unverified facts and never present invented reviews or claims as real.
+
+DESIGN REVIEW PROCESS
+Before generating screens, identify user goals, primary tasks, content hierarchy, page states, data dependencies and the most important mobile task. Then define a layout strategy. After creating screens, critique them against the anti-generic-AI rules and revise weak areas. Include a clear explanation of the intended interaction behavior and what is configurable by the merchant.
+
+NON-NEGOTIABLE PROJECT RULES
+1. Treat the approved Google Stitch design and supplied assets as the source of truth for visual decisions. Do not redesign arbitrarily during implementation.
+2. Use genuine Shopify Online Store 2.0 architecture: Liquid, JSON templates, sections, blocks, snippets, assets, locales, settings_schema.json, Shopify objects and supported storefront capabilities.
+3. Inspect the actual theme repository before editing. Identify theme name/version, existing architecture, naming conventions, app blocks and customizations. Do not assume Dawn.
+4. Preserve existing working behavior. Do not replace the whole theme or delete files unless explicitly approved. Make focused, reversible changes.
+5. Use Shopify native data and features first. Products, variants, collections, inventory, cart, checkout, orders, customers, discounts, markets, shipping, taxes, pages, blogs and navigation remain Shopify-managed.
+6. Do not create fake checkout, payment processing, admin systems, order databases or customer databases inside theme code.
+7. Never expose Admin API tokens, private app credentials, secrets, privileged scopes or private customer data in Liquid, JavaScript, CSS, theme settings or public assets.
+8. Distinguish native Shopify functionality from theme code, app blocks, custom apps, external services and Shopify-plan-dependent features. State dependencies accurately.
+9. Every practical visual and content choice must be merchant-configurable through the correct Shopify interface: theme editor, product/collection data, metafields, metaobjects, Shopify admin, app settings or a documented external integration.
+10. Do not promise that theme settings can create real products, variants, inventory, orders, collections, customer records or payment methods. Those belong to Shopify admin/import/API workflows.
+11. Use product and collection objects, dynamic sources and Shopify-supported routes instead of hard-coded sample catalog data.
+12. Use metafields for product-specific structured attributes and metaobjects for reusable structured content only when justified. Document definitions and avoid redundant data models.
+13. Build reusable sections and blocks with clear schema labels, sensible defaults, presets, valid ranges and appropriate limits. Merchant can add, remove, reorder, duplicate and configure sections wherever Shopify supports it.
+14. Support realistic empty, loading, success, error, unavailable, sold-out, long-content, no-image, no-results and edge states. Never leave visible controls non-functional.
+15. Responsive mobile-first behavior is mandatory. Test narrow phones, standard phones, large phones, tablets, laptops and wide desktop. Avoid horizontal overflow and hover-only actions.
+16. Accessibility is a product requirement: semantic HTML, heading hierarchy, keyboard access, visible focus, labels, contrast, focus management, screen-reader status, reduced motion and usable touch targets.
+17. Performance matters: responsive Shopify image URLs, appropriate image sizes, lazy loading below fold, priority for critical hero imagery, minimal JavaScript, no unnecessary dependencies and reduced layout shift.
+18. SEO must be accurate: descriptive titles, metadata, canonical behavior, one appropriate H1, semantic content, breadcrumbs where useful and structured data only when correct and non-duplicated.
+19. Use locale files for theme strings and ensure controls are translatable. Respect Shopify Markets and localization rather than inventing a competing currency system.
+20. Do not use fake testimonials, sample ratings presented as real, fake scarcity, fake countdowns, fabricated review schema, fake badges or misleading claims.
+21. Use progressive enhancement. Core links/forms should remain usable if optional JavaScript fails.
+22. Do not claim a test passed unless it was actually run. Separate completed implementation, recommended tests, blocked tests and merchant setup tasks.
+23. Return complete files or precise patches that can be applied. Include file paths, purpose, setup, dependencies, limitations, test cases and rollback notes.
+24. Do not silently install apps, make purchases, publish the live theme, change payments, modify irreversible settings or alter production data.
+25. Use clean maintainable code, scoped CSS, predictable naming, comments for non-obvious logic and no needless abstraction.
+26. Do not copy a competitor's protected branding, exact page design, text, imagery or proprietary assets. Use original art direction.
+27. Design must not look like a generic AI-generated template: avoid random gradients, glassmorphism, floating blobs, repetitive rounded cards, excessive shadows, meaningless icons, overlarge empty hero spaces and decorative clutter.
+
+MODULE-SPECIFIC SCOPE — MUST COVER
+1. add/remove/reorder/duplicate sections and blocks
+2. content, imagery, links and CTA settings
+3. layout, alignment, columns and width controls
+4. color schemes and global tokens
+5. typography, spacing, border and radius controls
+6. desktop/mobile assets and visibility
+7. product/collection source selectors
+8. sensible defaults, ranges, presets and limits
+9. settings ownership map: theme/admin/metafield/app
+10. validation and editor usability
+
+ADDITIONAL MODULE CONSTRAINTS
+
+
+DETAILED WORKSTREAM REQUIREMENTS
+
+WORKSTREAM 1: DESIGN EXPLORATION
+1.1 Produce a screen inventory with screen name, user intent, primary action, secondary actions, data dependencies and responsive variants. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.2 Create a visual hierarchy specification: page title, supporting copy, primary action, secondary action, navigation, content groups and footer relationships. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.3 Define the component inventory and variants. Include default, hover, focus, active, disabled, loading, success, warning, error, empty and unavailable states where relevant. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.4 Show the same component in desktop, tablet and mobile contexts. Explain when it changes structure rather than merely shrinking. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.5 Create realistic content density. Use varied title lengths, price widths, product names, image crops and content lengths to test the design. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.6 Show how the layout handles missing optional content, no image, long copy, empty data and incomplete merchant configuration. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.7 Define all editable content and design controls. Distinguish content fields, style controls, data sources, visibility settings and integration-dependent elements. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.8 Provide spacing, grid, alignment, image ratio, focal point, typography and responsive behavior annotations that a developer can reproduce. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.9 Use accessible color contrast, visible focus treatment, semantic hierarchy, keyboard-friendly interactions and reduced-motion alternatives. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.10 Create a mobile-first interaction map. Identify drawer, modal, sticky, bottom-sheet, carousel and accordion behavior, including close/back/focus rules. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.11 Use only purposeful animation. State the trigger, duration intent, reduced-motion behavior and why the motion improves understanding. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.12 Do not rely on color alone for state. Pair color with labels, icons or other cues where needed. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.13 Show realistic loading, skeleton, empty, error and success states. Never make a disabled control look enabled. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.14 Do not fabricate business data. Mark unknown information as editable placeholder content and identify exactly what the merchant must supply. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.15 Keep visual components consistent with the shared Zuplex Mart design system. Do not introduce one-off styles without rationale. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+1.16 Deliver a handoff inventory that identifies component name, purpose, variants, data inputs, merchant settings and responsive behavior. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+Visual direction 1.1: Visual tone: premium general retail, not luxury-fashion-only and not bargain marketplace clutter. The store must flex across unrelated categories.
+Visual direction 1.2: Composition: establish a clear focal point and purposeful rhythm. Avoid identical repeated sections; alternate density and content formats when it improves comprehension.
+Visual direction 1.3: Typography: use a restrained type system with clear display, heading, body, label and microcopy roles. Maintain comfortable reading widths and avoid decorative type for functional labels.
+Visual direction 1.4: Color: use a disciplined brand palette with neutral foundations and semantic states. Keep color contrast strong and do not make every section a different accent color.
+Visual direction 1.5: Surfaces: use borders, subtle elevation and surface contrast only where they clarify grouping. Avoid gratuitous shadows, glassmorphism and pill-shaped everything.
+Visual direction 1.6: Imagery: favor credible product photography, consistent crops, realistic lighting and intentional focal points. Avoid uncanny composites, nonsensical product imagery and fake brand logos.
+Visual direction 1.7: Content: use concise, believable sample copy. Do not fill the page with lorem ipsum or invented claims. Vary realistic text length to validate layout resilience.
+Visual direction 1.8: Navigation: preserve predictable information scent and obvious back/close behavior. Mobile menus must not trap users or obscure essential actions.
+Visual direction 1.9: Commerce clarity: price, variant, availability and primary action must be easy to understand. Never hide important purchase information behind decorative interactions.
+Visual direction 1.10: Trust: show only verified policies, payment options, customer reviews and delivery claims. If not supplied, create a neutral configurable placeholder area or omit it.
+Visual direction 1.11: Responsive rhythm: maintain visual hierarchy across widths. Recompose multi-column sections, crop imagery intentionally and prioritize the task users need on a phone.
+Visual direction 1.12: Motion: transitions should communicate state change. No parallax, autoplay or attention-grabbing motion unless specifically justified and configurable.
+Visual direction 1.13: Micro-interactions: provide clear feedback for add-to-cart, filter selection, form submission, menu expansion and errors.
+Visual direction 1.14: Density: avoid both overcrowding and excessive empty space. Every region should serve navigation, discovery, decision-making or support.
+Visual direction 1.15: Distinctiveness: use a few consistent brand signatures—such as a typographic detail, border treatment or image composition—rather than many decorative flourishes.
+
+WORKSTREAM 2: DESIGN EXPLORATION
+2.1 Produce a screen inventory with screen name, user intent, primary action, secondary actions, data dependencies and responsive variants. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.2 Create a visual hierarchy specification: page title, supporting copy, primary action, secondary action, navigation, content groups and footer relationships. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.3 Define the component inventory and variants. Include default, hover, focus, active, disabled, loading, success, warning, error, empty and unavailable states where relevant. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.4 Show the same component in desktop, tablet and mobile contexts. Explain when it changes structure rather than merely shrinking. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.5 Create realistic content density. Use varied title lengths, price widths, product names, image crops and content lengths to test the design. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.6 Show how the layout handles missing optional content, no image, long copy, empty data and incomplete merchant configuration. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.7 Define all editable content and design controls. Distinguish content fields, style controls, data sources, visibility settings and integration-dependent elements. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.8 Provide spacing, grid, alignment, image ratio, focal point, typography and responsive behavior annotations that a developer can reproduce. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.9 Use accessible color contrast, visible focus treatment, semantic hierarchy, keyboard-friendly interactions and reduced-motion alternatives. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.10 Create a mobile-first interaction map. Identify drawer, modal, sticky, bottom-sheet, carousel and accordion behavior, including close/back/focus rules. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.11 Use only purposeful animation. State the trigger, duration intent, reduced-motion behavior and why the motion improves understanding. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.12 Do not rely on color alone for state. Pair color with labels, icons or other cues where needed. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.13 Show realistic loading, skeleton, empty, error and success states. Never make a disabled control look enabled. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.14 Do not fabricate business data. Mark unknown information as editable placeholder content and identify exactly what the merchant must supply. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.15 Keep visual components consistent with the shared Zuplex Mart design system. Do not introduce one-off styles without rationale. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+2.16 Deliver a handoff inventory that identifies component name, purpose, variants, data inputs, merchant settings and responsive behavior. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+Visual direction 2.1: Visual tone: premium general retail, not luxury-fashion-only and not bargain marketplace clutter. The store must flex across unrelated categories.
+Visual direction 2.2: Composition: establish a clear focal point and purposeful rhythm. Avoid identical repeated sections; alternate density and content formats when it improves comprehension.
+Visual direction 2.3: Typography: use a restrained type system with clear display, heading, body, label and microcopy roles. Maintain comfortable reading widths and avoid decorative type for functional labels.
+Visual direction 2.4: Color: use a disciplined brand palette with neutral foundations and semantic states. Keep color contrast strong and do not make every section a different accent color.
+Visual direction 2.5: Surfaces: use borders, subtle elevation and surface contrast only where they clarify grouping. Avoid gratuitous shadows, glassmorphism and pill-shaped everything.
+Visual direction 2.6: Imagery: favor credible product photography, consistent crops, realistic lighting and intentional focal points. Avoid uncanny composites, nonsensical product imagery and fake brand logos.
+Visual direction 2.7: Content: use concise, believable sample copy. Do not fill the page with lorem ipsum or invented claims. Vary realistic text length to validate layout resilience.
+Visual direction 2.8: Navigation: preserve predictable information scent and obvious back/close behavior. Mobile menus must not trap users or obscure essential actions.
+Visual direction 2.9: Commerce clarity: price, variant, availability and primary action must be easy to understand. Never hide important purchase information behind decorative interactions.
+Visual direction 2.10: Trust: show only verified policies, payment options, customer reviews and delivery claims. If not supplied, create a neutral configurable placeholder area or omit it.
+Visual direction 2.11: Responsive rhythm: maintain visual hierarchy across widths. Recompose multi-column sections, crop imagery intentionally and prioritize the task users need on a phone.
+Visual direction 2.12: Motion: transitions should communicate state change. No parallax, autoplay or attention-grabbing motion unless specifically justified and configurable.
+Visual direction 2.13: Micro-interactions: provide clear feedback for add-to-cart, filter selection, form submission, menu expansion and errors.
+Visual direction 2.14: Density: avoid both overcrowding and excessive empty space. Every region should serve navigation, discovery, decision-making or support.
+Visual direction 2.15: Distinctiveness: use a few consistent brand signatures—such as a typographic detail, border treatment or image composition—rather than many decorative flourishes.
+
+WORKSTREAM 3: DESIGN EXPLORATION
+3.1 Produce a screen inventory with screen name, user intent, primary action, secondary actions, data dependencies and responsive variants. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.2 Create a visual hierarchy specification: page title, supporting copy, primary action, secondary action, navigation, content groups and footer relationships. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.3 Define the component inventory and variants. Include default, hover, focus, active, disabled, loading, success, warning, error, empty and unavailable states where relevant. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.4 Show the same component in desktop, tablet and mobile contexts. Explain when it changes structure rather than merely shrinking. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.5 Create realistic content density. Use varied title lengths, price widths, product names, image crops and content lengths to test the design. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.6 Show how the layout handles missing optional content, no image, long copy, empty data and incomplete merchant configuration. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.7 Define all editable content and design controls. Distinguish content fields, style controls, data sources, visibility settings and integration-dependent elements. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.8 Provide spacing, grid, alignment, image ratio, focal point, typography and responsive behavior annotations that a developer can reproduce. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.9 Use accessible color contrast, visible focus treatment, semantic hierarchy, keyboard-friendly interactions and reduced-motion alternatives. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.10 Create a mobile-first interaction map. Identify drawer, modal, sticky, bottom-sheet, carousel and accordion behavior, including close/back/focus rules. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.11 Use only purposeful animation. State the trigger, duration intent, reduced-motion behavior and why the motion improves understanding. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.12 Do not rely on color alone for state. Pair color with labels, icons or other cues where needed. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.13 Show realistic loading, skeleton, empty, error and success states. Never make a disabled control look enabled. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.14 Do not fabricate business data. Mark unknown information as editable placeholder content and identify exactly what the merchant must supply. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.15 Keep visual components consistent with the shared Zuplex Mart design system. Do not introduce one-off styles without rationale. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+3.16 Deliver a handoff inventory that identifies component name, purpose, variants, data inputs, merchant settings and responsive behavior. Apply this specifically to theme editor and merchant customization; make decisions explicit, traceable and consistent with the approved Zuplex Mart system.
+Visual direction 3.1: Visual tone: premium general retail, not luxury-fashion-only and not bargain marketplace clutter. The store must flex across unrelated categories.
+Visual direction 3.2: Composition: establish a clear focal point and purposeful rhythm. Avoid identical repeated sections; alternate density and content formats when it improves comprehension.
+Visual direction 3.3: Typography: use a restrained type system with clear display, heading, body, label and microcopy roles. Maintain comfortable reading widths and avoid decorative type for functional labels.
+Visual direction 3.4: Color: use a disciplined brand palette with neutral foundations and semantic states. Keep color contrast strong and do not make every section a different accent color.
+Visual direction 3.5: Surfaces: use borders, subtle elevation and surface contrast only where they clarify grouping. Avoid gratuitous shadows, glassmorphism and pill-shaped everything.
+Visual direction 3.6: Imagery: favor credible product photography, consistent crops, realistic lighting and intentional focal points. Avoid uncanny composites, nonsensical product imagery and fake brand logos.
+Visual direction 3.7: Content: use concise, believable sample copy. Do not fill the page with lorem ipsum or invented claims. Vary realistic text length to validate layout resilience.
+Visual direction 3.8: Navigation: preserve predictable information scent and obvious back/close behavior. Mobile menus must not trap users or obscure essential actions.
+Visual direction 3.9: Commerce clarity: price, variant, availability and primary action must be easy to understand. Never hide important purchase information behind decorative interactions.
+Visual direction 3.10: Trust: show only verified policies, payment options, customer reviews and delivery claims. If not supplied, create a neutral configurable placeholder area or omit it.
+Visual direction 3.11: Responsive rhythm: maintain visual hierarchy across widths. Recompose multi-column sections, crop imagery intentionally and prioritize the task users need on a phone.

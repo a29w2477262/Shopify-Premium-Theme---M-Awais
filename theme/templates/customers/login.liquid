@@ -1,0 +1,51 @@
+<section class="zm-section">
+  <div class="zm-container" style="max-width:460px;">
+    <div class="zm-card" style="padding:32px;">
+      <div id="login">
+        <h1 class="zm-h2" style="margin-bottom:20px;">{{ 'customer.login.title' | t }}</h1>
+        {% form 'customer_login' %}
+          {{ form.errors | default_errors }}
+          <div class="zm-field" style="margin-bottom:14px;">
+            <label for="CustomerEmail" class="zm-label">{{ 'customer.login.email' | t }}</label>
+            <input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" class="zm-input" required>
+          </div>
+          <div class="zm-field" style="margin-bottom:18px;">
+            <label for="CustomerPassword" class="zm-label">{{ 'customer.login.password' | t }}</label>
+            <input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" class="zm-input" required>
+          </div>
+          <button type="submit" class="zm-btn zm-btn--primary zm-btn--full">{{ 'customer.login.submit' | t }}</button>
+        {% endform %}
+        <div style="margin-top:18px;display:flex;justify-content:space-between;font-size:13px;">
+          <a href="{{ routes.account_register_url }}">{{ 'customer.login.create_account' | t }}</a>
+          <a href="#recover">{{ 'customer.login.forgot_password' | t }}</a>
+        </div>
+      </div>
+
+      <details id="recover" style="margin-top:24px;padding-top:18px;border-top:1px solid var(--zm-border);">
+        <summary style="font-weight:600;font-size:14px;cursor:pointer;">{{ 'customer.recover_password.title' | t }}</summary>
+        <p class="zm-muted" style="font-size:13px;margin:10px 0 14px;">{{ 'customer.recover_password.subtext' | t }}</p>
+        {% form 'recover_customer_password' %}
+          {%- if form.posted_successfully? -%}
+            <p class="zm-badge" style="border-color:var(--zm-success);color:var(--zm-success);">{{ 'customer.recover_password.success' | t }}</p>
+          {%- else -%}
+            {{ form.errors | default_errors }}
+            <div class="zm-field" style="margin-bottom:14px;">
+              <label for="RecoverEmail" class="zm-label">{{ 'customer.recover_password.email' | t }}</label>
+              <input type="email" name="email" id="RecoverEmail" autocomplete="email" class="zm-input" required>
+            </div>
+            <button type="submit" class="zm-btn zm-btn--secondary zm-btn--full">{{ 'customer.recover_password.submit' | t }}</button>
+          {%- endif -%}
+        {% endform %}
+      </details>
+
+      {%- if shop.checkout.guest_login -%}
+        <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--zm-border);">
+          <h2 class="zm-h4" style="margin-bottom:12px;">{{ 'customer.login.guest_title' | t }}</h2>
+          {% form 'guest_login' %}
+            <button type="submit" class="zm-btn zm-btn--secondary zm-btn--full">{{ 'customer.login.guest_continue' | t }}</button>
+          {% endform %}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>

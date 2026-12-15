@@ -1,0 +1,79 @@
+{%- if section.settings.enabled and section.settings.text != blank -%}
+  <div
+    class="zm-announcement"
+    data-zm-announcement
+    role="region"
+    aria-label="Store announcement"
+    style="background-color: {{ section.settings.bg_color | default: settings.color_accent }}; color: {{ section.settings.text_color | default: '#FFFFFF' }};"
+  >
+    <div class="zm-container zm-announcement__inner">
+      <div>
+        {%- if section.settings.link != blank -%}
+          <a href="{{ section.settings.link }}" style="color:inherit;text-decoration:underline;">
+            {{ section.settings.text | escape }}
+          </a>
+        {%- else -%}
+          <span>{{ section.settings.text | escape }}</span>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.dismissible -%}
+        <button
+          type="button"
+          class="zm-announcement__close"
+          aria-label="{{ 'sections.header.announcement_dismiss' | t }}"
+          data-zm-announcement-close
+        >
+          {% render 'icon', name: 'close', size: 16 %}
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement text",
+      "default": "Zuplex Mart — Everyday Essentials Across Every Category"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Announcement link"
+    },
+    {
+      "type": "checkbox",
+      "id": "dismissible",
+      "label": "Allow visitor to dismiss",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#1A3A32"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar"
+    }
+  ]
+}
+{% endschema %}

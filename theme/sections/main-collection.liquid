@@ -1,0 +1,200 @@
+<section class="zm-section" style="padding-top:20px;">
+  <div class="zm-container">
+    {% render 'breadcrumbs' %}
+
+    <header style="margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--zm-border);display:grid;gap:20px;align-items:center;{% if collection.image != blank %}grid-template-columns:1fr;{% endif %}">
+      <div>
+        <h1 class="zm-h1" style="margin-bottom:10px;">{{ collection.title | default: 'Catalog' | escape }}</h1>
+        {%- if collection.description != blank -%}
+          <div class="zm-muted" style="max-width:66ch;">{{ collection.description }}</div>
+        {%- endif -%}
+        {%- if collection.metafields.custom.editorial_intro != blank -%}
+          <div class="zm-muted" style="max-width:66ch;margin-top:8px;">{{ collection.metafields.custom.editorial_intro }}</div>
+        {%- endif -%}
+      </div>
+      {%- if collection.image != blank -%}
+        <div class="zm-hero__media" style="max-height:280px;">
+          {% render 'responsive-image', image: collection.image, alt: collection.title, sizes: '(min-width: 1024px) 1200px, 100vw', loading: 'eager' %}
+        </div>
+      {%- endif -%}
+    </header>
+
+    {%- assign active_filter_count = 0 -%}
+    {%- for filter in collection.filters -%}
+      {%- assign active_filter_count = active_filter_count | plus: filter.active_values.size -%}
+    {%- endfor -%}
+
+    {%- if active_filter_count > 0 -%}
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px;" aria-label="Active filters">
+        {%- for filter in collection.filters -%}
+          {%- for val in filter.active_values -%}
+            <a href="{{ val.url_to_remove }}" class="zm-badge" style="text-decoration:none;gap:6px;padding:6px 10px;">
+              <span>{{ filter.label | escape }}: {{ val.label | escape }}</span>
+              <span aria-hidden="true">&times;</span>
+            </a>
+          {%- endfor -%}
+        {%- endfor -%}
+        <a href="{{ collection.url }}" class="zm-link-arrow" style="font-size:13px;margin-left:6px;">{{ 'sections.collection.clear_all' | t }}</a>
+      </div>
+    {%- endif -%}
+
+    <div class="zm-toolbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="zm-btn zm-btn--secondary zm-btn--sm zm-mobile-menu-btn" data-zm-open="zm-filter-drawer">
+          {{ 'sections.collection.filter_and_sort' | t }}
+        </button>
+        <span class="zm-muted" style="font-size:14px;">
+          {{ 'sections.collection.product_count' | t: count: collection.products_count }}
+        </span>
+      </div>
+
+      <form method="get" action="{{ collection.url }}" style="display:flex;align-items:center;gap:8px;">
+        <label for="zm-sort-by" class="zm-label" style="white-space:nowrap;">{{ 'sections.collection.sort_by' | t }}</label>
+        <select id="zm-sort-by" name="sort_by" class="zm-select" style="width:auto;min-height:38px;" data-zm-auto-submit>
+          {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}" {% if option.value == current_sort %}selected{% endif %}>
+              {{ option.name | escape }}
+            </option>
+          {%- endfor -%}
+        </select>
+      </form>
+    </div>
+
+    <div class="zm-catalog-layout">
+      <aside class="zm-facets" aria-label="{{ 'sections.collection.filters' | t }}">
+        <form method="get" action="{{ collection.url }}">
+          {%- if collection.filters.size > 0 -%}
+            {%- for filter in collection.filters -%}
+              <details class="zm-facet-group" open>
+                <summary>
+                  <span>{{ filter.label | escape }}</span>
+                  {% render 'icon', name: 'chevron-down', size: 16 %}
+                </summary>
+                {%- if filter.type == 'price_range' -%}
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+                    <div class="zm-field">
+                      <label class="zm-label" style="font-size:12px;" for="FilterMin-{{ forloop.index }}">{{ 'sections.collection.price_from' | t }}</label>
+                      <input id="FilterMin-{{ forloop.index }}" name="{{ filter.min_value.param_name }}" type="number" min="0" placeholder="0" value="{{ filter.min_value.value | divided_by: 100 }}" class="zm-input" style="min-height:36px;">
+                    </div>
+                    <div class="zm-field">
+                      <label class="zm-label" style="font-size:12px;" for="FilterMax-{{ forloop.index }}">{{ 'sections.collection.price_to' | t }}</label>
+                      <input id="FilterMax-{{ forloop.index }}" name="{{ filter.max_value.param_name }}" type="number" min="0" placeholder="{{ filter.range_max | divided_by: 100 }}" value="{{ filter.max_value.value | divided_by: 100 }}" class="zm-input" style="min-height:36px;">
+                    </div>
+                  </div>
+                {%- else -%}
+                  <ul class="zm-facet-list">
+                    {%- for val in filter.values -%}
+                      <li>
+                        <label class="zm-facet-option">
+                          <input
+                            type="checkbox"
+                            name="{{ val.param_name }}"
+                            value="{{ val.value | escape }}"
+                            {% if val.active %}checked{% endif %}
+                          >
+                          <span>{{ val.label | escape }} ({{ val.count }})</span>
+                        </label>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </details>
+            {%- endfor -%}
+            <div style="display:flex;gap:8px;margin-top:16px;">
+              <button type="submit" class="zm-btn zm-btn--primary zm-btn--sm" style="flex:1;">{{ 'sections.collection.apply' | t }}</button>
+              <a href="{{ collection.url }}" class="zm-btn zm-btn--secondary zm-btn--sm">{{ 'sections.collection.clear_all' | t }}</a>
+            </div>
+          {%- else -%}
+            <div class="zm-facet-group">
+              <p class="zm-label" style="margin-bottom:10px;">Categories</p>
+              <ul class="zm-facet-list">
+                {%- for col in collections -%}
+                  <li><a href="{{ col.url }}" style="text-decoration:none;">{{ col.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </form>
+      </aside>
+
+      <div>
+        {%- if collection.products.size > 0 -%}
+          {%- paginate collection.products by section.settings.products_per_page -%}
+            <div class="zm-grid zm-grid--{{ section.settings.columns | default: 3 }}">
+              {%- for product in collection.products -%}
+                {% render 'product-card', product: product %}
+              {%- endfor -%}
+            </div>
+
+            {%- if paginate.pages > 1 -%}
+              <nav aria-label="{{ 'general.pagination.label' | t }}" style="display:flex;justify-content:center;gap:8px;margin-top:36px;">
+                {%- if paginate.previous -%}
+                  <a href="{{ paginate.previous.url }}" class="zm-btn zm-btn--secondary zm-btn--sm">{{ 'general.pagination.previous' | t }}</a>
+                {%- endif -%}
+                <span class="zm-btn zm-btn--ghost zm-btn--sm">{{ paginate.current_page }} / {{ paginate.pages }}</span>
+                {%- if paginate.next -%}
+                  <a href="{{ paginate.next.url }}" class="zm-btn zm-btn--secondary zm-btn--sm">{{ 'general.pagination.next' | t }}</a>
+                {%- endif -%}
+              </nav>
+            {%- endif -%}
+          {%- endpaginate -%}
+        {%- else -%}
+          <div class="zm-card" style="padding:40px;text-align:center;">
+            <p style="font-weight:600;margin:0 0 8px;">{{ 'sections.collection.empty' | t }}</p>
+            <a href="{{ collection.url }}" class="zm-btn zm-btn--secondary zm-btn--sm">{{ 'sections.collection.clear_all' | t }}</a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<aside id="zm-filter-drawer" class="zm-drawer zm-drawer--left" role="dialog" aria-modal="true" aria-label="{{ 'sections.collection.filters' | t }}" hidden>
+  <div class="zm-drawer__header">
+    <h2 class="zm-h4">{{ 'sections.collection.filter_and_sort' | t }}</h2>
+    <button type="button" class="zm-icon-btn" aria-label="{{ 'general.accessibility.close' | t }}" data-zm-close>
+      {% render 'icon', name: 'close', size: 20 %}
+    </button>
+  </div>
+  <div class="zm-drawer__body">
+    <form method="get" action="{{ collection.url }}">
+      {%- for filter in collection.filters -%}
+        <details class="zm-facet-group" open>
+          <summary>{{ filter.label | escape }}</summary>
+          {%- if filter.type == 'price_range' -%}
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+              <input name="{{ filter.min_value.param_name }}" type="number" min="0" placeholder="Min" value="{{ filter.min_value.value | divided_by: 100 }}" class="zm-input" style="min-height:36px;">
+              <input name="{{ filter.max_value.param_name }}" type="number" min="0" placeholder="Max" value="{{ filter.max_value.value | divided_by: 100 }}" class="zm-input" style="min-height:36px;">
+            </div>
+          {%- else -%}
+            <ul class="zm-facet-list">
+              {%- for val in filter.values -%}
+                <li>
+                  <label class="zm-facet-option">
+                    <input type="checkbox" name="{{ val.param_name }}" value="{{ val.value | escape }}" {% if val.active %}checked{% endif %}>
+                    <span>{{ val.label | escape }} ({{ val.count }})</span>
+                  </label>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </details>
+      {%- endfor -%}
+      <div style="margin-top:20px;display:grid;gap:8px;">
+        <button type="submit" class="zm-btn zm-btn--primary">{{ 'sections.collection.apply' | t }}</button>
+        <a href="{{ collection.url }}" class="zm-btn zm-btn--secondary">{{ 'sections.collection.clear_all' | t }}</a>
+      </div>
+    </form>
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Collection product grid",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "min": 8, "max": 24, "step": 4, "label": "Products per page", "default": 12 },
+    { "type": "range", "id": "columns", "min": 2, "max": 4, "step": 1, "label": "Desktop grid columns", "default": 3 }
+  ]
+}
+{% endschema %}

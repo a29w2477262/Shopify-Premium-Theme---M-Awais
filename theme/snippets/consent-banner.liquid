@@ -1,0 +1,15 @@
+{%- if settings.enable_consent_banner -%}
+  <div id="zm-consent-banner" class="zm-consent" role="dialog" aria-label="{{ 'general.consent.title' | t }}" hidden>
+    <p class="zm-h4" style="margin-bottom:6px;">{{ 'general.consent.title' | t }}</p>
+    <p class="zm-muted" style="font-size:13px;margin:0 0 14px;">{{ 'general.consent.description' | t }}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" class="zm-btn zm-btn--primary zm-btn--sm" data-zm-consent-choice="accept">
+        {{ 'general.consent.accept_all' | t }}
+      </button>
+      <button type="button" class="zm-btn zm-btn--secondary zm-btn--sm" data-zm-consent-choice="decline">
+        {{ 'general.consent.decline' | t }}
+      </button>
+      <a href="/policies/privacy-policy" class="zm-btn zm-btn--ghost zm-btn--sm">Privacy Policy</a>
+    </div>
+  </div>
+{%- endif -%}

@@ -1,0 +1,50 @@
+<section class="zm-section">
+  <div class="zm-container">
+    <div class="zm-card" style="padding:clamp(24px,4vw,48px);text-align:center;">
+      <div style="max-width:540px;margin-inline:auto;">
+        <p class="zm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <h2 class="zm-h2" style="margin-bottom:10px;">{{ section.settings.heading | escape }}</h2>
+        <p class="zm-muted" style="margin:0 0 22px;">{{ section.settings.subheading | escape }}</p>
+
+        {% form 'customer', id: 'zm-section-newsletter' %}
+          {%- if form.posted_successfully? -%}
+            <p class="zm-badge" style="border-color:var(--zm-success);color:var(--zm-success);padding:8px 14px;">
+              {{ 'sections.footer.newsletter_success' | t }}
+            </p>
+          {%- else -%}
+            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+              <label class="zm-sr-only" for="zm-sec-email">{{ 'sections.footer.newsletter_placeholder' | t }}</label>
+              <input
+                id="zm-sec-email"
+                type="email"
+                name="contact[email]"
+                required
+                placeholder="{{ 'sections.footer.newsletter_placeholder' | t }}"
+                class="zm-input"
+                style="flex:1;min-width:220px;"
+              >
+              <button type="submit" class="zm-btn zm-btn--primary">{{ 'sections.footer.newsletter_submit' | t }}</button>
+            </div>
+            <p class="zm-muted" style="font-size:12px;margin:10px 0 0;">
+              {{ 'sections.footer.newsletter_consent' | t }}
+            </p>
+          {%- endif -%}
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Updates" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get updates from Zuplex Mart" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Receive new product announcements and editorial guides. Unsubscribe anytime." }
+  ],
+  "presets": [
+    { "name": "Newsletter" }
+  ]
+}
+{% endschema %}

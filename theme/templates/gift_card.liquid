@@ -1,0 +1,37 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ 'gift_cards.issued.title' | t: shop: shop.name }}</title>
+    {{ 'tokens.css' | asset_url | stylesheet_tag }}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+  </head>
+  <body style="padding:32px 16px;">
+    <main class="zm-container" style="max-width:540px;">
+      <div class="zm-card" style="padding:32px;text-align:center;">
+        <p class="zm-eyebrow">{{ shop.name | escape }}</p>
+        <h1 class="zm-h2" style="margin-bottom:10px;">{{ 'gift_cards.issued.subtext' | t: shop: shop.name }}</h1>
+        <p style="font-size:28px;font-weight:700;margin:16px 0;">{{ gift_card.initial_value | money }}</p>
+        {%- assign formatted_balance = gift_card.balance | money -%}
+        <p class="zm-muted" style="font-size:14px;margin:0 0 20px;">
+          {{ 'gift_cards.issued.remaining_balance' | t: balance: formatted_balance }}
+        </p>
+        <div class="zm-card" style="padding:14px;background:var(--zm-surface-subtle);font-family:var(--zm-font-mono);font-size:16px;letter-spacing:0.08em;margin-bottom:20px;">
+          {{ gift_card.code | format_code }}
+        </div>
+        {%- if gift_card.expires_on -%}
+          {%- assign formatted_expiry = gift_card.expires_on | date: '%b %d, %Y' -%}
+          <p class="zm-muted" style="font-size:13px;margin-bottom:18px;">
+            {{ 'gift_cards.issued.expires_on' | t: expires_on: formatted_expiry }}
+          </p>
+        {%- endif -%}
+        <div style="display:flex;gap:10px;justify-content:center;">
+          <a href="{{ shop.url }}" class="zm-btn zm-btn--primary">{{ 'gift_cards.issued.shop_link' | t }}</a>
+          <button type="button" class="zm-btn zm-btn--secondary" onclick="window.print();">{{ 'gift_cards.issued.print' | t }}</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,202 @@
+<footer class="zm-footer" role="contentinfo">
+  <div class="zm-container">
+    <div class="zm-footer__grid">
+      <div>
+        <p class="zm-h3" style="margin-bottom:10px;">{{ shop.name | default: 'Zuplex Mart' }}</p>
+        <p class="zm-muted" style="font-size:14px;max-width:38ch;margin:0 0 18px;">
+          {{ section.settings.brand_summary | default: 'Curated everyday essentials across home, tech, apparel, and lifestyle.' }}
+        </p>
+
+        {%- if section.settings.show_newsletter -%}
+          <div style="max-width:380px;">
+            <p class="zm-footer__heading">{{ 'sections.footer.newsletter_heading' | t }}</p>
+            {% form 'customer', id: 'zm-footer-newsletter' %}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              {%- if form.posted_successfully? -%}
+                <p class="zm-badge" style="border-color:var(--zm-success);color:var(--zm-success);">
+                  {{ 'sections.footer.newsletter_success' | t }}
+                </p>
+              {%- else -%}
+                <div style="display:flex;gap:8px;">
+                  <label class="zm-sr-only" for="zm-footer-email">{{ 'sections.footer.newsletter_placeholder' | t }}</label>
+                  <input
+                    id="zm-footer-email"
+                    type="email"
+                    name="contact[email]"
+                    required
+                    autocomplete="email"
+                    placeholder="{{ 'sections.footer.newsletter_placeholder' | t }}"
+                    class="zm-input"
+                  >
+                  <button type="submit" class="zm-btn zm-btn--primary">
+                    {{ 'sections.footer.newsletter_submit' | t }}
+                  </button>
+                </div>
+                <p class="zm-muted" style="font-size:12px;margin:8px 0 0;">
+                  {{ 'sections.footer.newsletter_consent' | t }}
+                </p>
+              {%- endif -%}
+            {% endform %}
+          </div>
+        {%- endif -%}
+
+        {%- if settings.social_instagram_link != blank or settings.social_facebook_link != blank or settings.social_tiktok_link != blank or settings.social_youtube_link != blank -%}
+          <div style="display:flex;gap:8px;margin-top:16px;" aria-label="Social links">
+            {%- if settings.social_instagram_link != blank -%}
+              <a href="{{ settings.social_instagram_link }}" class="zm-icon-btn" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', name: 'instagram', size: 18 %}</a>
+            {%- endif -%}
+            {%- if settings.social_facebook_link != blank -%}
+              <a href="{{ settings.social_facebook_link }}" class="zm-icon-btn" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', name: 'facebook', size: 18 %}</a>
+            {%- endif -%}
+            {%- if settings.social_tiktok_link != blank -%}
+              <a href="{{ settings.social_tiktok_link }}" class="zm-icon-btn" target="_blank" rel="noopener" aria-label="TikTok">{% render 'icon', name: 'tiktok', size: 18 %}</a>
+            {%- endif -%}
+            {%- if settings.social_youtube_link != blank -%}
+              <a href="{{ settings.social_youtube_link }}" class="zm-icon-btn" target="_blank" rel="noopener" aria-label="YouTube">{% render 'icon', name: 'youtube', size: 18 %}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          {%- case block.type -%}
+            {%- when 'link_list' -%}
+              <p class="zm-footer__heading">{{ block.settings.heading | escape }}</p>
+              {%- assign footer_menu = linklists[block.settings.menu] -%}
+              <ul class="zm-footer__links">
+                {%- if footer_menu != blank and footer_menu.links.size > 0 -%}
+                  {%- for link in footer_menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                {%- elsif block.settings.menu == 'footer' -%}
+                  <li><a href="{{ routes.all_products_collection_url }}">Shop All</a></li>
+                  <li><a href="/collections">All Categories</a></li>
+                  <li><a href="/pages/promotions">Promotions</a></li>
+                  <li><a href="/blogs/journal">Journal</a></li>
+                  <li><a href="/pages/wishlist">Saved &amp; Compare</a></li>
+                {%- else -%}
+                  <li><a href="/pages/about">About Us</a></li>
+                  <li><a href="/pages/contact">Contact &amp; Support</a></li>
+                  <li><a href="/pages/faq">Help &amp; FAQ</a></li>
+                  <li><a href="/pages/loyalty">Rewards &amp; Referrals</a></li>
+                  <li><a href="/policies/shipping-policy">Shipping Information</a></li>
+                  <li><a href="/policies/refund-policy">Returns &amp; Refunds</a></li>
+                {%- endif -%}
+              </ul>
+
+            {%- when 'contact_info' -%}
+              <p class="zm-footer__heading">{{ block.settings.heading | escape }}</p>
+              <ul class="zm-footer__links">
+                {%- if block.settings.show_email and settings.contact_email != blank -%}
+                  <li><a href="mailto:{{ settings.contact_email | escape }}">{{ settings.contact_email | escape }}</a></li>
+                {%- endif -%}
+                {%- if block.settings.show_whatsapp and settings.whatsapp_number != blank -%}
+                  <li>
+                    <a href="https://wa.me/{{ settings.whatsapp_number | escape }}" target="_blank" rel="noopener">
+                      WhatsApp Support
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.support_hours != blank -%}
+                  <li><span>{{ settings.support_hours | escape }}</span></li>
+                {%- endif -%}
+                <li><a href="/pages/order-tracking">Order Status &amp; Tracking</a></li>
+              </ul>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="zm-footer__bottom">
+      <div>
+        {%- assign current_year = 'now' | date: '%Y' -%}
+        <span>{{ 'sections.footer.copyright' | t: year: current_year, shop: shop.name }}</span>
+        &middot;
+        <a href="/policies/privacy-policy">Privacy</a>
+        &middot;
+        <a href="/policies/terms-of-service">Terms</a>
+      </div>
+
+      {%- if section.settings.show_country_selector or section.settings.show_language_selector -%}
+        {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+          {% form 'localization', id: 'zm-footer-localization', style: 'display:flex;gap:10px;align-items:center;' %}
+            {%- if section.settings.show_country_selector and localization.available_countries.size > 1 -%}
+              <label class="zm-sr-only" for="zm-country-select">{{ 'general.localization.country_label' | t }}</label>
+              <select id="zm-country-select" name="country_code" class="zm-select" style="width:auto;min-height:36px;padding:4px 10px;" data-zm-auto-submit>
+                {%- for country in localization.available_countries -%}
+                  <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+                    {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                  </option>
+                {%- endfor -%}
+              </select>
+            {%- endif -%}
+
+            {%- if section.settings.show_language_selector and localization.available_languages.size > 1 -%}
+              <label class="zm-sr-only" for="zm-lang-select">{{ 'general.localization.language_label' | t }}</label>
+              <select id="zm-lang-select" name="locale_code" class="zm-select" style="width:auto;min-height:36px;padding:4px 10px;" data-zm-auto-submit>
+                {%- for language in localization.available_languages -%}
+                  <option value="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+                    {{ language.endonym_name | capitalize }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            {%- endif -%}
+          {% endform %}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "brand_summary",
+      "label": "Brand summary",
+      "default": "Curated everyday essentials across home, tech, apparel, and lifestyle."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter signup",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_selector",
+      "label": "Show country/currency selector (Shopify Markets)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language_selector",
+      "label": "Show language selector",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Links" },
+        { "type": "link_list", "id": "menu", "label": "Menu" }
+      ]
+    },
+    {
+      "type": "contact_info",
+      "name": "Contact & Support",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Contact" },
+        { "type": "checkbox", "id": "show_email", "label": "Show support email", "default": true },
+        { "type": "checkbox", "id": "show_whatsapp", "label": "Show WhatsApp when configured", "default": true }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

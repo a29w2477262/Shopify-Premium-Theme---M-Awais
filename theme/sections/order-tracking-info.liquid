@@ -1,0 +1,42 @@
+<section class="zm-section" style="padding-top:20px;">
+  <div class="zm-container" style="max-width:760px;">
+    {% render 'breadcrumbs' %}
+    <h1 class="zm-h1" style="margin-bottom:12px;">{{ section.settings.heading | escape }}</h1>
+    <p class="zm-muted" style="margin:0 0 24px;">{{ section.settings.intro | escape }}</p>
+
+    <div class="zm-card" style="padding:28px;">
+      <h2 class="zm-h4" style="margin-bottom:10px;">Where to find your live order status</h2>
+      <p class="zm-muted" style="font-size:14px;margin:0 0 18px;">
+        For your privacy, order details and carrier tracking links are hosted on your verified Shopify order status page and inside your customer account.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="{{ routes.account_url }}" class="zm-btn zm-btn--primary">Sign in to view orders</a>
+        <a href="/pages/contact" class="zm-btn zm-btn--secondary">Contact support</a>
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--zm-border);" {{ block.shopify_attributes }}>
+            {% render block %}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Order tracking info",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Order Status & Tracking" },
+    { "type": "textarea", "id": "intro", "label": "Introductory text", "default": "Access live fulfillment updates and carrier tracking from your confirmation email or customer account." }
+  ],
+  "blocks": [
+    { "type": "@app" }
+  ],
+  "presets": [
+    { "name": "Order tracking info" }
+  ]
+}
+{% endschema %}

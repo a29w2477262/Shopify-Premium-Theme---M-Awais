@@ -1,0 +1,26 @@
+{%- assign target = product.selected_or_first_available_variant | default: product -%}
+{%- assign price = target.price | default: product.price | default: 0 -%}
+{%- assign compare_at = target.compare_at_price | default: product.compare_at_price -%}
+
+<div class="zm-price">
+  {%- if compare_at and compare_at > price -%}
+    <span class="zm-price--sale">{{ price | money }}</span>
+    <span class="zm-price__compare">
+      <span class="zm-sr-only">{{ 'products.product.price.compare_at_price' | t }}</span>
+      {{ compare_at | money }}
+    </span>
+  {%- else -%}
+    <span>{{ price | money }}</span>
+  {%- endif -%}
+
+  {%- if target.unit_price_measurement -%}
+    <span class="zm-muted" style="font-size:12px;font-weight:400;width:100%;">
+      <span class="zm-sr-only">{{ 'products.product.price.unit_price' | t }}</span>
+      {{ target.unit_price | money }} /
+      {%- if target.unit_price_measurement.reference_value != 1 -%}
+        {{ target.unit_price_measurement.reference_value }}
+      {%- endif -%}
+      {{ target.unit_price_measurement.reference_unit }}
+    </span>
+  {%- endif -%}
+</div>

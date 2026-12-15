@@ -1,0 +1,35 @@
+<section class="zm-section" style="padding-top:20px;">
+  <div class="zm-container" style="max-width:820px;">
+    {% render 'breadcrumbs' %}
+    <h1 class="zm-h1" style="margin-bottom:12px;">{{ section.settings.heading | escape }}</h1>
+    <p class="zm-muted" style="margin:0 0 28px;">{{ section.settings.description | escape }}</p>
+
+    <div class="zm-card" style="padding:28px;">
+      <p style="font-weight:600;margin:0 0 8px;">Provider-Managed Program</p>
+      <p class="zm-muted" style="font-size:14px;margin:0 0 18px;">
+        Loyalty balances, referral links, and affiliate payouts are managed exclusively by your connected Shopify loyalty/affiliate app to ensure authoritative tracking.
+      </p>
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          <div {{ block.shopify_attributes }}>{% render block %}</div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Loyalty & Referrals",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Rewards & Referrals" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Connect a Shopify loyalty or referral app block in Theme Editor to display live member balances and referral links." }
+  ],
+  "blocks": [
+    { "type": "@app" }
+  ],
+  "presets": [
+    { "name": "Loyalty & Referrals" }
+  ]
+}
+{% endschema %}
